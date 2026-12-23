@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (Schema::hasTable('commitments')) {
+            return;
+        }
+
         Schema::create('commitments', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->unique();
@@ -29,7 +33,7 @@ return new class extends Migration
             $table->timestamp('reminders_unsubscribed_at')->nullable();
             $table->timestamp('email_confirmed_at')->nullable();
             $table->text('dedication_intention')->nullable();
-            $table->foreignId('prayer_request_id')->nullable()->constrained()->nullOnDelete();
+            $table->unsignedBigInteger('prayer_request_id')->nullable()->index();
             $table->boolean('receive_prayer_requests')->default(true);
             $table->string('status')->default('active');
             $table->timestamp('last_reminder_sent_at')->nullable();
