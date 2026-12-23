@@ -1,0 +1,106 @@
+<x-layout :title="$prayerRequest->title" :description="\Illuminate\Support\Str::limit($prayerRequest->description, 150)" :image="$prayerRequest->photoUrl()">
+    <article class="mx-auto max-w-4xl px-4 py-8">
+        <p><a href="{{ route('prayer-requests.index') }}">All prayer requests</a></p>
+
+        @if ($prayerRequest->photoUrl())
+            <img src="{{ $prayerRequest->photoUrl() }}" alt="{{ $prayerRequest->person_name ?: $prayerRequest->title }}" class="mt-4 max-h-[28rem] w-full object-cover">
+        @endif
+
+        <h1 class="mt-4 text-4xl text-space">{{ $prayerRequest->title }}</h1>
+        <hr class="page-rule">
+
+        @if ($prayerRequest->hasPersonDetails())
+            <div class="person-details">
+                @if (filled($prayerRequest->person_name))
+                    <p class="person-name">{{ $prayerRequest->person_name }}</p>
+                @endif
+                @if ($prayerRequest->passed_on)
+                    <p class="person-meta">Passed away {{ $prayerRequest->passed_on->format('F j, Y') }}</p>
+                @endif
+                @if (filled($prayerRequest->location))
+                    <p class="person-meta">{{ $prayerRequest->location }}</p>
+                @endif
+            </div>
+        @endif
+
+        <p class="mt-4 text-sm text-muted">{{ $prayerRequest->intention->label() }} · {{ $prayerRequest->created_at->format('F j, Y') }} · Requested by {{ $prayerRequest->attribution() }}</p>
+        <p class="mt-4">{{ $prayerRequest->description }}</p>
+
+        @if ($prayerRequest->dedication_instructions)
+            <p class="mt-4 text-muted">{{ $prayerRequest->dedication_instructions }}</p>
+        @endif
+
+        @if ($prayerRequest->hasRecitationGoal())
+            <div class="mt-6">
+                <p class="font-display text-2xl text-space">{{ number_format($prayerRequest->dedicatedCount()) }} of {{ number_format($prayerRequest->recitation_goal) }} recitations</p>
+                <div class="progress-track mt-2" role="progressbar" aria-valuemin="0" aria-valuemax="{{ $prayerRequest->recitation_goal }}" aria-valuenow="{{ min($prayerRequest->dedicatedCount(), $prayerRequest->recitation_goal) }}" aria-label="Progress toward the recitation goal">
+                    <div class="progress-fill" style="width: {{ $prayerRequest->goalProgressPercent() }}%"></div>
+                </div>
+                <p class="mt-2 text-sm text-muted">{{ $prayerRequest->goalProgressPercent() }}% of the goal. These counts are user-reported and are not a verification of merit.</p>
+            </div>
+        @else
+            <p class="mt-4 text-sm text-muted">{{ number_format($prayerRequest->dedicatedCount()) }} recitations have been dedicated toward this request. These counts are user-reported and are not a verification of merit.</p>
+        @endif
+
+        <x-prayer-request-share :prayer-request="$prayerRequest" />
+
+        <section class="mt-10">
+            <h2 class="text-3xl text-air">Practice</h2>
+            <hr class="page-rule">
+            <div class="notice-prayers">
+                <p class="font-display text-xl font-bold text-space">How to practice {{ $prayerRequest->mantraDisplayName() }}</p>
+                @if ($prayerRequest->mantra?->transliteration)
+                    <p class="mantra-transliteration mt-3">{{ $prayerRequest->mantra->transliteration }}</p>
+                @endif
+                <p class="mt-3">Sit quietly, bring {{ $prayerRequest->person_name ?: 'this request' }} and all beings to mind, and recite the mantra with a sincere heart. When you finish, dedicate the merit toward this request.</p>
+                @if ($prayerRequest->mantra?->description)
+                    <p class="mt-3">{{ $prayerRequest->mantra->description }}</p>
+                @endif
+                @if ($prayerRequest->mantra?->tradition_notes)
+                    <p class="mt-3">{{ $prayerRequest->mantra->tradition_notes }}</p>
+                @endif
+                @if ($prayerRequest->mantra?->requiresTransmissionNote())
+                    <p class="notice-transmission mt-3">This practice may require empowerment, reading transmission, or instruction from a qualified teacher. Please follow the guidance of your lineage.</p>
+                @endif
+            </div>
+
+            @if ($prayerRequest->mantra)
+                <p class="mt-4">
+                    <a href="{{ route('mantras.show', ['mantra' => $prayerRequest->mantra, 'prayer' => $prayerRequest->slug]) }}">Make a commitment with {{ $prayerRequest->mantra->name }}</a>
+                </p>
+            @endif
+
+            <form method="POST" action="{{ route('dedications.store', $prayerRequest) }}" class="surface mt-8 grid gap-4 px-4 py-5" x-data="{ visibility: 'anonymous' }">
+                @csrf
+                <x-honeypot />
+                <h2 class="text-2xl text-space">Dedicate Merit</h2>
+                <label class="label" for="mantra_id">Mantra</label>
+                <select class="field" id="mantra_id" name="mantra_id">
+                    @foreach ($mantras as $mantra)
+                        <option value="{{ $mantra->id }}" @selected($prayerRequest->mantra_id === $mantra->id)>{{ $mantra->name }}</option>
+                    @endforeach
+                </select>
+                <label class="label" for="recitation_count">Number of recitations</label>
+                <input class="field" id="recitation_count" type="number" min="1" name="recitation_count" required>
+                <label class="label" for="message">Encouraging message <span class="text-muted">(optional)</span></label>
+                <textarea class="field" id="message" name="message" rows="3"></textarea>
+                <label class="label" for="visibility">Display</label>
+                <select class="field" id="visibility" name="visibility" x-model="visibility">
+                    <option value="anonymous">Dedicate anonymously</option>
+                    <option value="named">Share my name</option>
+                </select>
+                <input class="field" name="name" placeholder="Name" x-show="visibility === 'named'">
+                <button class="btn-primary" type="submit">Record dedication</button>
+            </form>
+        </section>
+
+        <div class="mt-8">
+            @foreach ($prayerRequest->dedications as $dedication)
+                <article class="border-t border-[#c9bda8] py-3">
+                    <p>{{ number_format($dedication->recitation_count) }} recitations · {{ $dedication->attribution() }}</p>
+                    @if ($dedication->message)<p class="mt-2 text-muted">{{ $dedication->message }}</p>@endif
+                </article>
+            @endforeach
+        </div>
+    </article>
+</x-layout>

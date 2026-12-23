@@ -1,0 +1,442 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: Georgia, 'Times New Roman', Times, serif;
+    --font-display: Papyrus, 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    --color-space: #1d4e89;
+    --color-space-deep: #12355c;
+    --color-water: #f7f4ea;
+    --color-water-bright: #fffdf8;
+    --color-earth: #c4962c;
+    --color-earth-soft: #f0d78a;
+    --color-air: #2f7a4d;
+    --color-fire: #b33a3a;
+    --color-ink: #2a241c;
+    --color-muted: #5c5348;
+}
+
+@layer base {
+    html {
+        scroll-behavior: auto;
+    }
+
+    body {
+        background-color: var(--color-water);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-size: 17px;
+        line-height: 1.55;
+    }
+
+    h1, h2, h3, .font-display {
+        font-family: var(--font-display);
+        font-weight: 400;
+    }
+
+    a {
+        color: var(--color-space);
+        text-decoration: underline;
+    }
+
+    a:hover {
+        color: var(--color-fire);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .site-shell {
+        min-height: 100vh;
+        background:
+            linear-gradient(180deg, #e7f0f8 0, var(--color-water) 12rem),
+            var(--color-water);
+    }
+
+    .element-bar {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        height: 0.55rem;
+    }
+
+    .element-bar span:nth-child(1) { background: #1d4e89; }
+    .element-bar span:nth-child(2) { background: #fffdf8; }
+    .element-bar span:nth-child(3) { background: #b33a3a; }
+    .element-bar span:nth-child(4) { background: #2f7a4d; }
+    .element-bar span:nth-child(5) { background: #e0b43a; }
+
+    .page-rule {
+        border: 0;
+        height: 3px;
+        margin: 1.25rem 0;
+        background: linear-gradient(90deg, #1d4e89, #fffdf8, #b33a3a, #2f7a4d, #e0b43a);
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-quiet {
+        display: inline-block;
+        padding: 0.45rem 0.95rem;
+        border: 1px solid transparent;
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        text-decoration: none;
+        cursor: pointer;
+        color: inherit;
+    }
+
+    .btn-primary {
+        background: #1d4e89;
+        border-color: #12355c;
+        color: #fffdf8;
+    }
+
+    .btn-primary:hover {
+        background: #12355c;
+        color: #fffdf8;
+    }
+
+    .btn-secondary {
+        background: #2f7a4d;
+        border-color: #245e3b;
+        color: #fffdf8;
+    }
+
+    .btn-secondary:hover {
+        background: #245e3b;
+        color: #fffdf8;
+    }
+
+    .btn-quiet {
+        background: #fffdf8;
+        color: #b33a3a;
+        border-color: #b33a3a;
+    }
+
+    .field {
+        width: 100%;
+        border: 1px solid #8d8170;
+        background: #fff;
+        padding: 0.4rem 0.5rem;
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-size: 1rem;
+    }
+
+    .field:focus {
+        outline: 2px solid #1d4e89;
+    }
+
+    .label {
+        display: block;
+        margin-bottom: 0.25rem;
+        font-size: 1rem;
+        color: var(--color-ink);
+    }
+
+    .surface {
+        background: var(--color-water-bright);
+        border: 1px solid #d7c48a;
+        box-shadow: inset 0 4px 0 #1d4e89;
+    }
+
+    .slider {
+        width: 100%;
+        accent-color: #1d4e89;
+    }
+
+    .progress-track {
+        height: 0.7rem;
+        background: #f0d78a;
+        border: 1px solid #c4962c;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: #2f7a4d;
+    }
+
+    .plain-list {
+        list-style: disc;
+        padding-left: 1.4rem;
+    }
+
+    .plain-list li + li {
+        margin-top: 0.85rem;
+    }
+
+    .mantra-list {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    .mantra-list li + li {
+        margin-top: 1.25rem;
+        padding-top: 1.1rem;
+        border-top: 1px solid #ead9a4;
+    }
+
+    .mantra-heading {
+        text-align: center;
+        font-size: 2.6rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: #1d4e89;
+    }
+
+    .mantra-name {
+        display: block;
+        text-align: center;
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #1d4e89;
+    }
+
+    .mantra-transliteration {
+        text-align: center;
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: #b33a3a;
+    }
+
+    .section-panel {
+        padding: 1rem 1.1rem 1.2rem;
+        border: 1px solid #d7c48a;
+        background: #fffdf8;
+    }
+
+    .section-open {
+        border-top: 6px solid #1d4e89;
+    }
+
+    .section-open h2 {
+        color: #1d4e89;
+    }
+
+    .section-dharani {
+        border-top: 6px solid #2f7a4d;
+        background: #f3faf5;
+    }
+
+    .section-dharani h2 {
+        color: #2f7a4d;
+    }
+
+    .section-transmission {
+        border-top: 6px solid #b33a3a;
+        background: #fdf6f4;
+    }
+
+    .section-transmission h2 {
+        color: #b33a3a;
+    }
+
+    .notice-transmission {
+        border: 1px solid #b33a3a;
+        background: #fdf6f4;
+        padding: 0.75rem 0.9rem;
+        color: #7a2a2a;
+    }
+
+    .notice-prayers {
+        border: 1px solid #1d4e89;
+        background: #eef5fb;
+        padding: 0.85rem 0.95rem;
+    }
+
+    .person-details {
+        margin-top: 1rem;
+        padding: 1rem 1.1rem;
+        border: 1px solid #d7c48a;
+        background: #fffdf8;
+        text-align: center;
+    }
+
+    .person-name {
+        font-family: var(--font-display);
+        font-size: 2.1rem;
+        line-height: 1.2;
+        color: #1d4e89;
+    }
+
+    .person-meta {
+        margin-top: 0.35rem;
+        font-size: 1.15rem;
+        color: #2a241c;
+    }
+
+    .share-box {
+        padding: 0.9rem 1rem;
+        border: 1px solid #c9bda8;
+        background: #fffdf8;
+    }
+
+    .share-copy {
+        background: none;
+        border: 0;
+        padding: 0;
+        color: #1d4e89;
+        text-decoration: underline;
+        cursor: pointer;
+        font: inherit;
+    }
+
+    .share-copy:hover {
+        color: #b33a3a;
+    }
+
+    .daily-estimate {
+        border: 1px solid #2f7a4d;
+        background: #f3faf5;
+        padding: 0.75rem 0.9rem;
+    }
+
+    .stats-table th {
+        background: #eef5fb;
+        color: #12355c;
+    }
+
+    .stats-table tr:nth-child(2) th { background: #fffdf8; }
+    .stats-table tr:nth-child(3) th { background: #fdf6f4; }
+    .stats-table tr:nth-child(4) th { background: #e7f3eb; }
+
+    .yearly-goal {
+        padding: 0.9rem 1rem;
+        border: 1px solid #c4962c;
+        background: #fffdf8;
+    }
+
+    .yearly-goal-compact {
+        padding: 0.7rem 0.8rem;
+    }
+
+    .yearly-goal-kicker {
+        font-size: 0.95rem;
+        color: #5c5348;
+    }
+
+    .yearly-goal-count {
+        margin-top: 0.2rem;
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        line-height: 1.2;
+        color: #1d4e89;
+    }
+
+    .yearly-goal-count span {
+        font-size: 1.15rem;
+        color: #2a241c;
+    }
+
+    .practice-flow-steps {
+        display: grid;
+        gap: 0.85rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    @media (min-width: 768px) {
+        .practice-flow-steps {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .youtube-embed {
+        position: relative;
+        width: 100%;
+        padding-top: 56.25%;
+        background: #12355c;
+    }
+
+    .youtube-embed iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+    .heart-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        border: 1px solid #b33a3a;
+        background: #fffdf8;
+        color: #b33a3a;
+        padding: 0.25rem 0.7rem;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .heart-button.is-liked {
+        background: #b33a3a;
+        color: #fffdf8;
+    }
+
+    .practice-step {
+        position: relative;
+        padding: 0.9rem 0.95rem 0.95rem 3.1rem;
+        border: 1px solid #d7c48a;
+        background: #fffdf8;
+    }
+
+    .practice-step-number {
+        position: absolute;
+        left: 0.75rem;
+        top: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.7rem;
+        height: 1.7rem;
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        color: #fffdf8;
+    }
+
+    .practice-step-title {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        line-height: 1.25;
+    }
+
+    .practice-step p + p {
+        margin-top: 0.35rem;
+    }
+
+    .practice-step-space { border-top: 6px solid #1d4e89; }
+    .practice-step-space .practice-step-number { background: #1d4e89; }
+    .practice-step-space .practice-step-title { color: #1d4e89; }
+
+    .practice-step-water { border-top: 6px solid #fffdf8; background: #fffdf8; box-shadow: inset 0 0 0 1px #d7c48a; }
+    .practice-step-water .practice-step-number { background: #fffdf8; color: #1d4e89; border: 1px solid #1d4e89; }
+    .practice-step-water .practice-step-title { color: #1d4e89; }
+
+    .practice-step-fire { border-top: 6px solid #b33a3a; background: #fdf6f4; }
+    .practice-step-fire .practice-step-number { background: #b33a3a; }
+    .practice-step-fire .practice-step-title { color: #b33a3a; }
+
+    .practice-step-air { border-top: 6px solid #2f7a4d; background: #f3faf5; }
+    .practice-step-air .practice-step-number { background: #2f7a4d; }
+    .practice-step-air .practice-step-title { color: #2f7a4d; }
+
+    .practice-step-earth { border-top: 6px solid #e0b43a; background: #fff8e8; }
+    .practice-step-earth .practice-step-number { background: #c4962c; }
+    .practice-step-earth .practice-step-title { color: #8a6a16; }
+
+    .practice-email-points {
+        list-style: decimal;
+        padding-left: 1.3rem;
+    }
+
+    .practice-email-points li + li {
+        margin-top: 0.3rem;
+    }
+}
