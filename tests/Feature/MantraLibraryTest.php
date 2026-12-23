@@ -4,15 +4,12 @@ namespace Tests\Feature;
 
 use App\MantraSection;
 use App\Models\Mantra;
-use Database\Seeders\MantraSeeder;
 use Tests\TestCase;
 
 class MantraLibraryTest extends TestCase
 {
     public function test_mantra_library_lists_core_sutric_dharanis_as_open_to_all(): void
     {
-        $this->seed(MantraSeeder::class);
-
         $this->get(route('mantras.index'))
             ->assertOk()
             ->assertSee('Open to all: Core Sutric Dhāraṇīs')
