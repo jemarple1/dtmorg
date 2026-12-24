@@ -18,7 +18,7 @@ class CreatePrayerRequestAction
     {
         $mantra = isset($data['mantra_id']) ? Mantra::query()->find($data['mantra_id']) : null;
         $photo = $data['photo'] ?? null;
-        unset($data['photo']);
+        unset($data['photo'], $data['subject_name'], $data['anonymous'], $data['has_died']);
         $baseSlug = Str::slug($data['title']);
         $slug = $baseSlug !== '' ? $baseSlug : 'prayer-request';
         $suffix = 1;
@@ -34,8 +34,11 @@ class CreatePrayerRequestAction
             'user_id' => $data['user_id'] ?? null,
             'slug' => $slug,
             'title' => $data['title'],
-            'description' => $data['description'],
+            'subject_type' => $data['subject_type'] ?? null,
+            'need' => $data['need'] ?? null,
+            'description' => $data['description'] ?? '',
             'intention' => $data['intention'],
+            'intention_phrase' => $data['intention_phrase'] ?? null,
             'mantra_id' => $mantra?->id,
             'custom_mantra_name' => $mantra?->is_custom_option ? ($data['custom_mantra_name'] ?? null) : null,
             'dedication_instructions' => $data['dedication_instructions'] ?? null,

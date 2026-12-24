@@ -49,6 +49,7 @@ class CommitmentReminderMail extends Mailable
                     ['commitment' => $this->commitment->uuid],
                 ),
                 'suggestedAmount' => $this->commitment->suggestedDailyAmount(),
+                'tracksRecitations' => $this->commitment->tracksRecitations(),
                 'unsubscribeUrl' => URL::temporarySignedRoute(
                     'commitments.unsubscribe.signed',
                     now()->addDays(30),

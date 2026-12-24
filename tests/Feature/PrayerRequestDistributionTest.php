@@ -92,8 +92,8 @@ class PrayerRequestDistributionTest extends TestCase
 
         $mail = new PrayerRequestMail($prayerRequest, 'unsubscribe-token');
 
-        $mail->assertSeeInHtml('A prayer request has been shared with the community.');
-        $mail->assertSeeInHtml('Vajrasattva mantra');
+        $mail->assertSeeInHtml('A prayer request for your practice');
+        $mail->assertDontSeeInHtml('Vajrasattva mantra');
         $mail->assertSeeInHtml('Healing for a neighbor');
         $mail->assertSeeInHtml('#1d4e89');
         $mail->assertSeeInHtml('#f7f4ea');

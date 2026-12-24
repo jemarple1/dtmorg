@@ -25,7 +25,7 @@ class ConfirmDailyPracticeTest extends TestCase
 
         $this->get($url)
             ->assertOk()
-            ->assertSee('Today’s mantras are confirmed.')
+            ->assertSee('Today’s practice is confirmed.')
             ->assertSee('100 recitations have been recorded for today');
 
         $this->assertSame(100, $commitment->fresh()->accumulated_count);

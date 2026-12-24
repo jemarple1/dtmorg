@@ -47,6 +47,28 @@ class CommitmentReminderMailTest extends TestCase
         $mail->assertSeeInHtml('Opt out of these emails');
     }
 
+    public function test_daily_practice_reminder_does_not_include_a_recitation_amount(): void
+    {
+        $practice = Mantra::query()->where('slug', 'dedicate-daily-practice')->firstOrFail();
+        $commitment = Commitment::factory()->create([
+            'mantra_id' => $practice->id,
+            'target_count' => 0,
+            'dedication_intention' => 'Dedicate my daily practice for the benefit of all beings.',
+        ]);
+        $commitment->load('mantra');
+
+        $mail = new CommitmentReminderMail(
+            $commitment,
+            PrayerRequest::query()->limit(0)->get(),
+            PrayerRequest::query()->limit(0)->get(),
+        );
+
+        $mail->assertSeeInHtml('Dedicate your daily practice');
+        $mail->assertSeeInHtml('Click Dedicate to confirm today’s practice.');
+        $mail->assertDontSeeInHtml('recitations for today');
+        $mail->assertDontSeeInHtml('Daily target');
+    }
+
     public function test_due_reminder_includes_mantra_requests_from_the_commitment_period_and_todays_prayers(): void
     {
         Mail::fake();

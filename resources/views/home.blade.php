@@ -3,32 +3,10 @@
         <h1 class="text-3xl text-fire">Prayer requests</h1>
         <hr class="page-rule">
         <p>A request may be for a loved one, your own path, a project, or another sincere intention. <a href="{{ route('prayer-requests.index') }}">See all prayer requests</a></p>
-        <ul class="plain-list mt-4">
-            @forelse ($prayerRequests as $prayerRequest)
-                <li>
-                    <a href="{{ route('prayer-requests.show', $prayerRequest) }}" class="font-display text-2xl">{{ $prayerRequest->title }}</a>
-                    @if ($prayerRequest->hasPersonDetails())
-                        <p class="mt-1">
-                            @if (filled($prayerRequest->person_name)){{ $prayerRequest->person_name }}@endif
-                            @if ($prayerRequest->passed_on) · Passed away {{ $prayerRequest->passed_on->format('F j, Y') }}@endif
-                            @if (filled($prayerRequest->location)) · {{ $prayerRequest->location }}@endif
-                        </p>
-                    @endif
-                    <p>{{ \Illuminate\Support\Str::limit($prayerRequest->description, 160) }}</p>
-                    <p class="text-sm text-muted">{{ $prayerRequest->intention->label() }} · {{ $prayerRequest->mantraDisplayName() }} · {{ $prayerRequest->created_at->format('F j, Y') }} · {{ $prayerRequest->attribution() }}</p>
-                    @if ($prayerRequest->hasRecitationGoal())
-                        <p class="text-sm text-muted">{{ number_format($prayerRequest->dedicatedCount()) }} of {{ number_format($prayerRequest->recitation_goal) }} recitations</p>
-                        <div class="progress-track mt-2"><div class="progress-fill" style="width: {{ $prayerRequest->goalProgressPercent() }}%"></div></div>
-                    @endif
-                    <p><a href="{{ route('prayer-requests.show', $prayerRequest) }}">Dedicate practice toward this request</a></p>
-                </li>
-            @empty
-                <li>No public prayer requests are waiting at this time.</li>
-            @endforelse
-        </ul>
         <p class="mt-5">
             <a href="{{ route('prayer-requests.create') }}" class="btn-secondary">Submit a prayer request</a>
         </p>
+        <x-prayer-request-table :prayer-requests="$prayerRequests" />
 
         <h2 class="mt-10 text-3xl text-space">Dedicate Your Practice</h2>
         <hr class="page-rule">

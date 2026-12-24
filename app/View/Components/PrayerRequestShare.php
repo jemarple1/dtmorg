@@ -14,7 +14,7 @@ class PrayerRequestShare extends Component
     public function render(): View|Closure|string
     {
         $url = $this->prayerRequest->shareUrl();
-        $text = $this->prayerRequest->title;
+        $text = $this->prayerRequest->dedicationLine();
 
         return view('components.prayer-request-share', [
             'url' => $url,

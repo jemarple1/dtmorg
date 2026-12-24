@@ -21,24 +21,27 @@ class PrayerRequestPageTest extends TestCase
         $photo = UploadedFile::fake()->image('margaret.jpg');
 
         $this->post(route('prayer-requests.store'), [
-            'title' => 'Prayers for Margaret',
-            'person_name' => 'Margaret Hale',
+            'subject_type' => 'person',
+            'subject_name' => 'Margaret Hale',
+            'need' => 'died',
+            'intention_phrase' => 'Rebirth in Sukhavati',
+            'has_died' => '1',
             'passed_on' => '2026-11-02',
             'location' => 'Santa Fe, New Mexico',
             'recitation_goal' => 10000,
             'photo' => $photo,
             'description' => 'Please include Margaret and her family in your practice.',
-            'intention' => 'deceased_loved_ones',
             'mantra_id' => $mantra->id,
-            'display_preference' => 'anonymous',
             'consent_to_publish' => '1',
         ])->assertRedirect(route('prayer-requests.received'));
 
-        $prayerRequest = PrayerRequest::query()->where('title', 'Prayers for Margaret')->first();
+        $prayerRequest = PrayerRequest::query()->where('title', 'Margaret Hale')->first();
 
         $this->assertNotNull($prayerRequest);
         $this->assertSame(PrayerRequestStatus::Pending, $prayerRequest->status);
         $this->assertSame('Margaret Hale', $prayerRequest->person_name);
+        $this->assertSame('died', $prayerRequest->need);
+        $this->assertSame('Rebirth in Sukhavati', $prayerRequest->intention_phrase);
         $this->assertSame('2026-11-02', $prayerRequest->passed_on?->toDateString());
         $this->assertSame('Santa Fe, New Mexico', $prayerRequest->location);
         $this->assertSame(10000, $prayerRequest->recitation_goal);
@@ -48,15 +51,12 @@ class PrayerRequestPageTest extends TestCase
 
     public function test_non_image_photo_is_rejected(): void
     {
-        $mantra = Mantra::factory()->create();
-
         $this->from(route('prayer-requests.create'))
             ->post(route('prayer-requests.store'), [
-                'title' => 'Prayers for a friend',
-                'description' => 'Please include them in your practice.',
-                'intention' => 'healing',
-                'mantra_id' => $mantra->id,
-                'display_preference' => 'anonymous',
+                'subject_type' => 'person',
+                'subject_name' => 'A friend',
+                'need' => 'illness',
+                'intention_phrase' => 'Healing',
                 'consent_to_publish' => '1',
                 'photo' => UploadedFile::fake()->create('notes.pdf', 120, 'application/pdf'),
             ])
@@ -66,7 +66,7 @@ class PrayerRequestPageTest extends TestCase
             ]);
 
         $this->assertDatabaseMissing('prayer_requests', [
-            'title' => 'Prayers for a friend',
+            'title' => 'A friend',
         ]);
     }
 
@@ -81,8 +81,10 @@ class PrayerRequestPageTest extends TestCase
             'tradition_notes' => 'Also practiced in Pure Land traditions.',
         ]);
         $prayerRequest = PrayerRequest::factory()->approved()->create([
-            'title' => 'Prayers for Margaret',
+            'title' => 'Margaret Hale',
             'person_name' => 'Margaret Hale',
+            'need' => 'died',
+            'intention_phrase' => 'Rebirth in Sukhavati',
             'passed_on' => '2026-11-02',
             'location' => 'Santa Fe, New Mexico',
             'recitation_goal' => 1000,
@@ -100,6 +102,7 @@ class PrayerRequestPageTest extends TestCase
         $this->get(route('prayer-requests.show', $prayerRequest))
             ->assertOk()
             ->assertSee('Margaret Hale')
+            ->assertSee('died November 2, 2026')
             ->assertSee('Passed away November 2, 2026')
             ->assertSee('Santa Fe, New Mexico')
             ->assertSee('250 of 1,000 recitations')
@@ -147,5 +150,24 @@ class PrayerRequestPageTest extends TestCase
             ->assertSee('Margaret &lt;script&gt;', false)
             ->assertSee('Santa Fe &lt;script&gt;', false)
             ->assertDontSee("<script>alert('xss')</script>", false);
+    }
+
+    public function test_index_lists_requests_as_name_need_and_intention(): void
+    {
+        PrayerRequest::factory()->approved()->create([
+            'title' => 'Devin P Donovan',
+            'person_name' => 'Devin P Donovan',
+            'need' => 'overdosed',
+            'intention_phrase' => 'Rebirth in Sukhavati',
+        ]);
+
+        $this->get(route('prayer-requests.index'))
+            ->assertOk()
+            ->assertSee('For')
+            ->assertSee('Why')
+            ->assertSee('Praying for')
+            ->assertSee('Devin P Donovan')
+            ->assertSee('overdosed')
+            ->assertSee('Rebirth in Sukhavati');
     }
 }

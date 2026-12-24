@@ -16,16 +16,12 @@
 May this practice benefit all beings.
 @endif
 
-Read the prayer requests. Recite. Then click **Dedicate** to confirm today’s mantras.
+Read the prayer requests. Then click **Dedicate** to confirm today’s practice.
 
 @if ($mantraPeriodPrayerRequests->isNotEmpty())
 ## Prayer requests for this practice
 @foreach ($mantraPeriodPrayerRequests as $prayerRequest)
-**[{{ $prayerRequest->title }}]({{ route('prayer-requests.show', $prayerRequest) }})**
-
-{{ $prayerRequest->mantraDisplayName() }}
-
-{{ $prayerRequest->description }}
+[{{ $prayerRequest->dedicationLine() }}]({{ route('prayer-requests.show', $prayerRequest) }})
 
 @endforeach
 @endif
@@ -33,22 +29,20 @@ Read the prayer requests. Recite. Then click **Dedicate** to confirm today’s m
 @if ($todaysPrayerRequests->isNotEmpty())
 ## Prayer requests submitted today
 @foreach ($todaysPrayerRequests as $prayerRequest)
-**[{{ $prayerRequest->title }}]({{ route('prayer-requests.show', $prayerRequest) }})**
-
-{{ $prayerRequest->mantraDisplayName() }}
-
-{{ \Illuminate\Support\Str::limit($prayerRequest->description, 220) }}
+[{{ $prayerRequest->dedicationLine() }}]({{ route('prayer-requests.show', $prayerRequest) }})
 
 @endforeach
 @endif
 
-@if ($suggestedAmount > 0)
+@if ($tracksRecitations && $suggestedAmount > 0)
 Click Dedicate to confirm **{{ number_format($suggestedAmount) }}** recitations for today.
+@else
+Click Dedicate to confirm today’s practice.
+@endif
 
 <x-mail::button :url="$confirmUrl">
 Dedicate
 </x-mail::button>
-@endif
 
 [Open your practice page]({{ $manageUrl }})
 

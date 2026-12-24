@@ -147,6 +147,18 @@ class Commitment extends Model
         return $this->mantra?->name ?? 'Mantra practice';
     }
 
+    public function isDailyPractice(): bool
+    {
+        $this->loadMissing('mantra');
+
+        return $this->mantra?->isDailyPractice() ?? false;
+    }
+
+    public function tracksRecitations(): bool
+    {
+        return ! $this->isDailyPractice();
+    }
+
     public function remainingCount(): int
     {
         return max(0, $this->target_count - $this->accumulated_count);
@@ -182,11 +194,19 @@ class Commitment extends Model
 
     public function dailyTarget(): int
     {
+        if ($this->isDailyPractice()) {
+            return 0;
+        }
+
         return (int) max(1, (int) ceil($this->target_count / $this->durationDays()));
     }
 
     public function suggestedDailyAmount(): int
     {
+        if ($this->isDailyPractice()) {
+            return 0;
+        }
+
         return min($this->dailyTarget(), $this->remainingCount());
     }
 
@@ -209,8 +229,15 @@ class Commitment extends Model
 
     public function isComplete(): bool
     {
-        return $this->status === CommitmentStatus::Completed
-            || $this->accumulated_count >= $this->target_count;
+        if ($this->status === CommitmentStatus::Completed) {
+            return true;
+        }
+
+        if ($this->isDailyPractice()) {
+            return $this->ends_on->endOfDay()->lt(now());
+        }
+
+        return $this->accumulated_count >= $this->target_count;
     }
 
     public function canReceiveReminders(): bool

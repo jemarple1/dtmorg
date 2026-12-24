@@ -10,7 +10,7 @@
             @forelse ($commitments as $commitment)
                 <li>
                     <a href="{{ route('account.commitments.show', $commitment) }}" class="font-display text-2xl">{{ $commitment->mantraDisplayName() }}</a>
-                    <p>{{ number_format($commitment->accumulated_count) }} of {{ number_format($commitment->target_count) }} recitations · {{ $commitment->status->label() }}</p>
+                    <p>{{ $commitment->isDailyPractice() ? 'Daily practice' : number_format($commitment->accumulated_count).' of '.number_format($commitment->target_count).' recitations' }} · {{ $commitment->status->label() }}</p>
                     <p class="text-sm text-muted">{{ $commitment->starts_on->format('F j, Y') }} to {{ $commitment->ends_on->format('F j, Y') }}</p>
                 </li>
             @empty
@@ -24,8 +24,8 @@
         <ul class="plain-list mt-4">
             @forelse ($prayerRequests as $prayerRequest)
                 <li>
-                    <a href="{{ route('account.prayer-requests.edit', $prayerRequest) }}" class="font-display text-2xl">{{ $prayerRequest->title }}</a>
-                    <p class="text-sm text-muted">{{ $prayerRequest->intention->label() }} · {{ $prayerRequest->status->label() }}</p>
+                    <a href="{{ route('account.prayer-requests.edit', $prayerRequest) }}" class="font-display text-2xl">{{ $prayerRequest->dedicationLine() }}</a>
+                    <p class="text-sm text-muted">{{ $prayerRequest->status->label() }}</p>
                 </li>
             @empty
                 <li>You have no prayer requests linked to this account yet.</li>

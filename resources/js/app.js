@@ -53,4 +53,45 @@ Alpine.data('commitmentForm', (config) => ({
     },
 }));
 
+Alpine.data('prayerRequestForm', (config) => ({
+    subjectType: config.subjectType ?? '',
+    subjectName: config.subjectName ?? '',
+    need: config.need ?? '',
+    intentionPhrase: config.intentionPhrase ?? '',
+    hasDied: Boolean(config.hasDied),
+    passedOn: config.passedOn ?? '',
+    anonymous: Boolean(config.anonymous),
+    mantraId: config.mantraId ?? '',
+    customIds: config.customIds ?? [],
+    get namePrompt() {
+        return {
+            person: 'Name of the person',
+            place: 'Name of the place',
+            group: 'Name of the group or organization',
+            other: 'Who or what is this for',
+        }[this.subjectType] ?? 'Who or what is this for';
+    },
+    get showsLocation() {
+        return this.subjectType === 'group'
+            || this.subjectType === 'other'
+            || (this.subjectType === 'person' && this.hasDied);
+    },
+    get preview() {
+        const parts = [this.subjectName, this.need];
+
+        if (this.subjectType === 'person' && this.hasDied && this.passedOn) {
+            const date = new Date(this.passedOn + 'T00:00:00');
+            parts.push('died ' + date.toLocaleDateString('en-US', {
+                month: 'long',
+                day: 'numeric',
+                year: 'numeric',
+            }));
+        }
+
+        parts.push(this.intentionPhrase);
+
+        return parts.filter(Boolean).join(', ');
+    },
+}));
+
 Alpine.start();

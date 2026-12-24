@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Commitment;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreCommitmentProgressRequest extends FormRequest
@@ -16,8 +17,11 @@ class StoreCommitmentProgressRequest extends FormRequest
      */
     public function rules(): array
     {
+        $commitment = $this->attributes->get('commitment');
+        $daily = $commitment instanceof Commitment && $commitment->isDailyPractice();
+
         return [
-            'amount' => ['required', 'integer', 'min:1', 'max:10000000'],
+            'amount' => [$daily ? 'nullable' : 'required', 'integer', 'min:1', 'max:10000000'],
             'note' => ['nullable', 'string', 'max:255'],
         ];
     }

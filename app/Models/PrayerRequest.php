@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\PrayerIntention;
 use App\PrayerRequestStatus;
+use App\PrayerSubject;
 use Database\Factories\PrayerRequestFactory;
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -21,8 +22,11 @@ use Illuminate\Support\Str;
     'user_id',
     'slug',
     'title',
+    'subject_type',
+    'need',
     'description',
     'intention',
+    'intention_phrase',
     'mantra_id',
     'custom_mantra_name',
     'dedication_instructions',
@@ -66,6 +70,7 @@ class PrayerRequest extends Model
         return [
             'email' => 'encrypted',
             'intention' => PrayerIntention::class,
+            'subject_type' => PrayerSubject::class,
             'consent_to_publish' => 'boolean',
             'status' => PrayerRequestStatus::class,
             'is_featured' => 'boolean',
@@ -131,6 +136,52 @@ class PrayerRequest extends Model
         }
 
         return $this->mantra?->name ?? 'Any sincere practice';
+    }
+
+    public function subjectName(): string
+    {
+        if (filled($this->person_name)) {
+            return $this->person_name;
+        }
+
+        return $this->title;
+    }
+
+    public function needLabel(): string
+    {
+        if (filled($this->need)) {
+            return $this->need;
+        }
+
+        return filled($this->description) ? Str::words($this->description, 6, '') : '';
+    }
+
+    public function intentionPhrase(): string
+    {
+        if (filled($this->intention_phrase)) {
+            return $this->intention_phrase;
+        }
+
+        return $this->intention?->label() ?? '';
+    }
+
+    public function deathDateLabel(): ?string
+    {
+        if ($this->passed_on === null) {
+            return null;
+        }
+
+        return 'died '.$this->passed_on->format('F j, Y');
+    }
+
+    public function dedicationLine(): string
+    {
+        return collect([
+            $this->subjectName(),
+            $this->needLabel(),
+            $this->deathDateLabel(),
+            $this->intentionPhrase(),
+        ])->filter()->implode(', ');
     }
 
     public function dedicatedRecitations(): int

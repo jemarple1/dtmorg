@@ -97,6 +97,7 @@ class DedicatePracticeController extends Controller
                 'mantra_slug' => $result['commitment']->mantra?->slug,
                 'target' => $result['commitment']->target_count,
                 'daily' => $result['commitment']->dailyTarget(),
+                'is_daily_practice' => true,
                 'receive_prayer_requests' => $result['commitment']->receive_prayer_requests,
             ]);
     }

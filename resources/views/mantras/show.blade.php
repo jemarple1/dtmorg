@@ -59,7 +59,7 @@
         <hr class="page-rule">
         <p>Already practicing {{ $mantra->name }}? Submit that commitment here. No account is required. Each day we will email the prayer requests. Click Dedicate in that email to confirm today’s mantras.</p>
         @if ($prayerRequest)
-            <p class="mt-3">You arrived from this prayer request: {{ $prayerRequest->title }}. The commitment itself is still offered toward all prayer requests. You may dedicate recitations toward this request as part of that wider offering.</p>
+            <p class="mt-3">You arrived from this prayer request: {{ $prayerRequest->dedicationLine() }}. The commitment itself is still offered toward all prayer requests. You may dedicate recitations toward this request as part of that wider offering.</p>
         @endif
 
         @include('commitments.partials.form', ['mantra' => $mantra, 'prayerRequest' => $prayerRequest])

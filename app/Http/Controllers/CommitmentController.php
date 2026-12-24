@@ -26,6 +26,7 @@ class CommitmentController extends Controller
                 'mantra_slug' => $result['commitment']->mantra?->slug,
                 'target' => $result['commitment']->target_count,
                 'daily' => $result['commitment']->dailyTarget(),
+                'is_daily_practice' => $result['commitment']->isDailyPractice(),
                 'receive_prayer_requests' => $result['commitment']->receive_prayer_requests,
             ]);
     }

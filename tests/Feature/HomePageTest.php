@@ -38,8 +38,8 @@ class HomePageTest extends TestCase
             ->assertDontSee('Read the prayer requests. Submit the practice you are already doing.')
             ->assertSeeInOrder([
                 'Prayer requests',
-                'Peace for a family',
                 'Submit a prayer request',
+                'Peace for a family',
                 'Dedicate Your Practice',
                 'Dedicate your daily practice',
                 'Foundational practices',

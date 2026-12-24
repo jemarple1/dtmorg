@@ -21,7 +21,7 @@ class UpdateAccountCommitmentProgressRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'amount' => ['required', 'integer', 'min:1', 'max:10000000'],
+            'amount' => [$this->route('commitment')?->isDailyPractice() ? 'nullable' : 'required', 'integer', 'min:1', 'max:10000000'],
             'note' => ['nullable', 'string', 'max:500'],
         ];
     }

@@ -7,6 +7,7 @@ use App\Models\Commitment;
 use App\Models\Mantra;
 use App\Models\PrayerRequest;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
 class DedicatePracticeTest extends TestCase
@@ -69,14 +70,59 @@ class DedicatePracticeTest extends TestCase
         $this->assertSame('Jordan Hale', $commitment->name);
         $this->assertSame('jordan@example.com', $commitment->email);
         $this->assertTrue($commitment->receive_prayer_requests);
-        Mail::assertSent(CommitmentConfirmationMail::class);
+        $this->assertSame(0, $commitment->target_count);
+        $this->assertTrue($commitment->isDailyPractice());
+        Mail::assertSent(CommitmentConfirmationMail::class, function (CommitmentConfirmationMail $mail): bool {
+            $mail->assertDontSeeInHtml('recitations');
+            $mail->assertDontSeeInHtml('Daily target');
+            $mail->assertSeeInHtml('entire prayer list');
+
+            return true;
+        });
+
+        $this->followingRedirects()
+            ->get(route('commitments.confirmation'))
+            ->assertOk()
+            ->assertSee('Your daily practice list is ready.')
+            ->assertDontSee('Daily target')
+            ->assertDontSee('recitations');
+    }
+
+    public function test_daily_practice_confirm_link_records_the_practice_without_a_recitation_count(): void
+    {
+        $practice = Mantra::query()->where('slug', 'dedicate-daily-practice')->firstOrFail();
+        $commitment = Commitment::factory()->create([
+            'mantra_id' => $practice->id,
+            'target_count' => 0,
+            'accumulated_count' => 0,
+            'starts_on' => now()->toDateString(),
+            'ends_on' => now()->addYear()->subDay()->toDateString(),
+        ]);
+
+        $url = URL::temporarySignedRoute(
+            'commitments.confirm.signed',
+            now()->addDay(),
+            ['commitment' => $commitment->uuid],
+        );
+
+        $this->get($url)
+            ->assertOk()
+            ->assertSee('Today’s practice is confirmed.')
+            ->assertSee('Your daily practice has been dedicated toward the prayer requests.')
+            ->assertDontSee('recitations');
+
+        $this->assertSame(1, $commitment->fresh()->accumulated_count);
+        $this->assertFalse($commitment->fresh()->isComplete());
     }
 
     public function test_practice_page_shows_todays_prayer_requests_as_dedication_text(): void
     {
         $practice = Mantra::query()->where('slug', 'tonglen')->firstOrFail();
         PrayerRequest::factory()->approved()->create([
-            'title' => 'Healing for Mira',
+            'title' => 'Mira',
+            'person_name' => 'Mira',
+            'need' => 'illness',
+            'intention_phrase' => 'Healing',
             'description' => 'Please include Mira in your practice.',
         ]);
         PrayerRequest::factory()->pending()->create([
@@ -87,8 +133,9 @@ class DedicatePracticeTest extends TestCase
             ->assertOk()
             ->assertSee('Prayer requests for dedication today')
             ->assertSee('By this practice of Tonglen')
-            ->assertSee('Healing for Mira')
-            ->assertSee('Please include Mira in your practice.')
+            ->assertSee('Mira, illness, Healing')
+            ->assertDontSee('Please include Mira in your practice.')
+            ->assertDontSee('Requested practice or recitation')
             ->assertDontSee('Unpublished request')
             ->assertSee('Confirm dedication');
     }
@@ -96,7 +143,7 @@ class DedicatePracticeTest extends TestCase
     public function test_confirming_a_practice_records_it_under_each_prayer_request(): void
     {
         $practice = Mantra::query()->where('slug', 'tonglen')->firstOrFail();
-        $first = PrayerRequest::factory()->approved()->create(['title' => 'Healing for Mira']);
+        $first = PrayerRequest::factory()->approved()->create(['title' => 'Healing for Mira', 'person_name' => null]);
         $second = PrayerRequest::factory()->approved()->create(['title' => 'Safe travel for a friend']);
 
         $this->post(route('dedicate.store', $practice), [

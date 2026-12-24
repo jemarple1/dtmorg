@@ -47,15 +47,16 @@ class CommitmentManagementController extends Controller
         $commitment->loadMissing('mantra');
 
         $confirmedAmount = $commitment->todaysRecordedAmount();
+        $amountToRecord = $commitment->isDailyPractice() ? 1 : $commitment->suggestedDailyAmount();
 
         if (
             $confirmedAmount === 0
             && ! $commitment->isComplete()
             && $commitment->status !== CommitmentStatus::Cancelled
-            && $commitment->suggestedDailyAmount() > 0
+            && $amountToRecord > 0
         ) {
             try {
-                $record->handle($commitment, $commitment->suggestedDailyAmount(), 'Daily dedication');
+                $record->handle($commitment, $amountToRecord, 'Daily dedication');
                 $commitment->refresh();
                 $confirmedAmount = $commitment->todaysRecordedAmount();
             } catch (InvalidArgumentException) {
@@ -84,7 +85,10 @@ class CommitmentManagementController extends Controller
         $this->confirmEmail($commitment);
 
         try {
-            $record->handle($commitment, $request->integer('amount'));
+            $record->handle(
+                $commitment,
+                $commitment->isDailyPractice() ? 1 : $request->integer('amount'),
+            );
         } catch (InvalidArgumentException $exception) {
             return back()->withErrors(['amount' => $exception->getMessage()]);
         }
@@ -127,7 +131,11 @@ class CommitmentManagementController extends Controller
     public function storeProgress(StoreCommitmentProgressRequest $request, RecordCommitmentProgressAction $record): RedirectResponse
     {
         $commitment = $this->commitment($request);
-        $record->handle($commitment, $request->integer('amount'), $request->input('note'));
+        $record->handle(
+            $commitment,
+            $commitment->isDailyPractice() ? 1 : $request->integer('amount'),
+            $request->input('note'),
+        );
 
         return back()->with('status', 'Your practice has been recorded.');
     }

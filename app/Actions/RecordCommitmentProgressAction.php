@@ -31,7 +31,7 @@ class RecordCommitmentProgressAction
 
             $locked->accumulated_count += $amount;
 
-            if ($locked->accumulated_count >= $locked->target_count) {
+            if ($locked->tracksRecitations() && $locked->accumulated_count >= $locked->target_count) {
                 $locked->status = CommitmentStatus::Completed;
                 $locked->completed_at = now();
                 $locked->next_reminder_at = null;

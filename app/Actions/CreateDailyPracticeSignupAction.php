@@ -27,7 +27,7 @@ class CreateDailyPracticeSignupAction
             'name' => $data['name'],
             'email' => $data['email'],
             'mantra_id' => $practice->id,
-            'target_count' => 1080,
+            'target_count' => 0,
             'starts_on' => now()->toDateString(),
             'ends_on' => now()->addYear()->subDay()->toDateString(),
             'timezone' => $data['timezone'] ?? 'UTC',

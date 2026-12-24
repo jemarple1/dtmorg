@@ -1,11 +1,7 @@
 <x-mail::message>
 # A prayer request for your practice
 
-A prayer request has been shared with the community. The requested practice is **{{ $prayerRequest->mantraDisplayName() }}**.
-
-**{{ $prayerRequest->title }}**
-
-{{ \Illuminate\Support\Str::limit($prayerRequest->description, 280) }}
+{{ $prayerRequest->dedicationLine() }}
 
 You can use this request as part of your practice. If you wish, dedicate some or all of your mantra recitations toward this aspiration.
 

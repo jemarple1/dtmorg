@@ -1,7 +1,7 @@
 <x-mail::message>
 # Mantras dedicated toward your prayer request
 
-**{{ $prayerRequest->title }}**
+**{{ $prayerRequest->dedicationLine() }}**
 
 On {{ $reportDate->format('F j, Y') }}, **{{ number_format($dailyCount) }}** mantra recitations were dedicated toward this request.
 

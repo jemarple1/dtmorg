@@ -7,6 +7,7 @@ use App\Http\Requests\StorePrayerRequestRequest;
 use App\Models\Mantra;
 use App\Models\PrayerRequest;
 use App\PrayerIntention;
+use App\PrayerSubject;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -29,19 +30,20 @@ class PrayerRequestController extends Controller
         return view('prayer-requests.create', [
             'mantras' => Mantra::commitmentOptions(),
             'intentions' => PrayerIntention::cases(),
+            'subjects' => PrayerSubject::cases(),
         ]);
     }
 
     public function store(StorePrayerRequestRequest $request, CreatePrayerRequestAction $create): RedirectResponse
     {
-        $data = $request->validated();
+        $data = $request->prayerData();
         $data['user_id'] = $request->user()?->id;
 
-        if ($request->user() && blank($data['email'] ?? null)) {
+        if (! $request->boolean('anonymous') && $request->user() && blank($data['email'] ?? null)) {
             $data['email'] = $request->user()->email;
         }
 
-        if ($request->user() && blank($data['name'] ?? null)) {
+        if (! $request->boolean('anonymous') && $request->user() && blank($data['name'] ?? null)) {
             $data['name'] = $request->user()->name;
         }
 

@@ -11,7 +11,7 @@
             <ul class="plain-list mt-4">
                 @foreach ($prayerRequests as $prayerRequest)
                     <li>
-                        <a href="{{ route('prayer-requests.show', $prayerRequest) }}" class="font-display text-2xl">{{ $prayerRequest->title }}</a>
+                        <a href="{{ route('prayer-requests.show', $prayerRequest) }}" class="font-display text-2xl">{{ $prayerRequest->dedicationLine() }}</a>
                         <p>Offered {{ $practice->name }}</p>
                     </li>
                 @endforeach

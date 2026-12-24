@@ -1,19 +1,17 @@
-<x-layout :title="$prayerRequest->title" :description="\Illuminate\Support\Str::limit($prayerRequest->description, 150)" :image="$prayerRequest->photoUrl()">
+<x-layout :title="$prayerRequest->subjectName()" :description="$prayerRequest->dedicationLine()" :image="$prayerRequest->photoUrl()">
     <article class="mx-auto max-w-4xl px-4 py-8">
         <p><a href="{{ route('prayer-requests.index') }}">All prayer requests</a></p>
 
         @if ($prayerRequest->photoUrl())
-            <img src="{{ $prayerRequest->photoUrl() }}" alt="{{ $prayerRequest->person_name ?: $prayerRequest->title }}" class="mt-4 max-h-[28rem] w-full object-cover">
+            <img src="{{ $prayerRequest->photoUrl() }}" alt="{{ $prayerRequest->subjectName() }}" class="mt-4 max-h-[28rem] w-full object-cover">
         @endif
 
-        <h1 class="mt-4 text-4xl text-space">{{ $prayerRequest->title }}</h1>
+        <h1 class="mt-4 text-4xl text-space">{{ $prayerRequest->subjectName() }}</h1>
         <hr class="page-rule">
+        <p class="font-display text-2xl">{{ $prayerRequest->dedicationLine() }}</p>
 
         @if ($prayerRequest->hasPersonDetails())
-            <div class="person-details">
-                @if (filled($prayerRequest->person_name))
-                    <p class="person-name">{{ $prayerRequest->person_name }}</p>
-                @endif
+            <div class="person-details mt-4">
                 @if ($prayerRequest->passed_on)
                     <p class="person-meta">Passed away {{ $prayerRequest->passed_on->format('F j, Y') }}</p>
                 @endif
@@ -23,9 +21,15 @@
             </div>
         @endif
 
-        <p class="mt-4 text-sm text-muted">{{ $prayerRequest->intention->label() }} · {{ $prayerRequest->created_at->format('F j, Y') }} · Requested by {{ $prayerRequest->attribution() }}</p>
-        <p class="mt-2">Requested practice: {{ $prayerRequest->mantraDisplayName() }}@if ($prayerRequest->hasRecitationGoal()) · {{ number_format($prayerRequest->recitation_goal) }} recitations @endif</p>
-        <p class="mt-4">{{ $prayerRequest->description }}</p>
+        <p class="mt-4 text-sm text-muted">{{ $prayerRequest->created_at->format('F j, Y') }} · Requested by {{ $prayerRequest->attribution() }}</p>
+
+        @if (filled($prayerRequest->description))
+            <p class="mt-4">{{ $prayerRequest->description }}</p>
+        @endif
+
+        @if ($prayerRequest->mantra_id || $prayerRequest->hasRecitationGoal())
+            <p class="mt-2">Requested practice: {{ $prayerRequest->mantraDisplayName() }}@if ($prayerRequest->hasRecitationGoal()) · {{ number_format($prayerRequest->recitation_goal) }} recitations @endif</p>
+        @endif
 
         @if ($prayerRequest->dedication_instructions)
             <p class="mt-4 text-muted">{{ $prayerRequest->dedication_instructions }}</p>
@@ -53,7 +57,7 @@
                 @if ($prayerRequest->mantra?->transliteration)
                     <p class="mantra-transliteration mt-3">{{ $prayerRequest->mantra->transliteration }}</p>
                 @endif
-                <p class="mt-3">Sit quietly, bring {{ $prayerRequest->person_name ?: 'this request' }} and all beings to mind, and recite the mantra with a sincere heart. When you finish, dedicate the merit toward this request.</p>
+                <p class="mt-3">Sit quietly, bring {{ $prayerRequest->subjectName() }} and all beings to mind, and recite with a sincere heart. When you finish, dedicate the merit toward this request.</p>
                 @if ($prayerRequest->mantra?->description)
                     <p class="mt-3">{{ $prayerRequest->mantra->description }}</p>
                 @endif

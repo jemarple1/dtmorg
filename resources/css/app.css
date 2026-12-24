@@ -454,4 +454,38 @@
         line-height: 1.55;
         background: #fffdf8;
     }
+
+    .prayer-table {
+        border-collapse: collapse;
+    }
+
+    .prayer-table th,
+    .prayer-table td {
+        vertical-align: top;
+        color: #2a241c;
+        background: #fffdf8;
+    }
+
+    .prayer-table thead th {
+        background: #eef5fb;
+        color: #12355c;
+    }
+
+    .prayer-table a {
+        text-decoration: underline;
+        color: #1d4e89;
+    }
+
+    .prayer-death {
+        display: block;
+        margin-top: 0.15rem;
+        font-size: 0.9rem;
+        color: #5c5348;
+    }
+
+    .prayer-row-0 td:first-child { background: #eef5fb; color: #12355c; }
+    .prayer-row-1 td:first-child { background: #fffdf8; color: #12355c; }
+    .prayer-row-2 td:first-child { background: #fdf6f4; color: #12355c; }
+    .prayer-row-3 td:first-child { background: #e7f3eb; color: #12355c; }
+    .prayer-row-4 td:first-child { background: #fff8e8; color: #12355c; }
 }

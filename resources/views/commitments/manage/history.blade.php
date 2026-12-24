@@ -6,7 +6,7 @@
         <ul class="plain-list mt-6">
             @foreach ($commitment->progressEntries as $entry)
                 <li>
-                    <p>{{ number_format($entry->amount) }} recitations</p>
+                    <p>{{ $commitment->isDailyPractice() ? 'Daily practice dedicated' : number_format($entry->amount).' recitations' }}</p>
                     <p class="text-sm text-muted">{{ $entry->recorded_at->format('F j, Y g:i A') }}</p>
                     @if ($entry->note)<p class="mt-2">{{ $entry->note }}</p>@endif
                 </li>

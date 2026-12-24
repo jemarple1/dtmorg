@@ -8,8 +8,8 @@
     <div class="mt-8 grid gap-4">
         @foreach ($prayerRequests as $prayerRequest)
             <article class="surface px-5 py-4">
-                <h2 class="text-2xl">{{ $prayerRequest->title }}</h2>
-                <p class="text-sm text-muted">{{ $prayerRequest->status->label() }} · {{ $prayerRequest->intention->label() }}</p>
+                <h2 class="text-2xl">{{ $prayerRequest->dedicationLine() }}</h2>
+                <p class="text-sm text-muted">{{ $prayerRequest->status->label() }}</p>
                 <div class="mt-3 flex gap-3 text-sm">
                     <a href="{{ route('admin.prayer-requests.edit', $prayerRequest) }}">Edit</a>
                     <form method="POST" action="{{ route('admin.prayer-requests.approve', $prayerRequest) }}">@csrf<button>Approve</button></form>

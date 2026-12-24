@@ -21,7 +21,7 @@ class RecordDedicationAction
             'commitment_id' => $data['commitment_id'] ?? null,
             'mantra_id' => $mantra->id,
             'custom_mantra_name' => $mantra->is_custom_option ? ($data['custom_mantra_name'] ?? null) : null,
-            'recitation_count' => $data['recitation_count'],
+            'recitation_count' => $data['recitation_count'] ?? 1,
             'message' => $data['message'] ?? null,
             'name' => ($data['visibility'] ?? 'anonymous') === DedicationVisibility::Named->value
                 ? ($data['name'] ?? null)

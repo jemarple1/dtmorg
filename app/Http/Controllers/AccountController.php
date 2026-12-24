@@ -55,14 +55,16 @@ class AccountController extends Controller
         try {
             $record->handle(
                 $commitment,
-                $request->integer('amount'),
+                $commitment->isDailyPractice() ? 1 : $request->integer('amount'),
                 $request->input('note'),
             );
         } catch (InvalidArgumentException $exception) {
             return back()->withErrors(['amount' => $exception->getMessage()]);
         }
 
-        return back()->with('status', 'Your recitations have been recorded.');
+        return back()->with('status', $commitment->isDailyPractice()
+            ? 'Today’s practice has been dedicated.'
+            : 'Your recitations have been recorded.');
     }
 
     public function editPrayerRequest(Request $request, PrayerRequest $prayerRequest): View
@@ -84,8 +86,10 @@ class AccountController extends Controller
 
         $prayerRequest->update($request->safe()->only([
             'title',
+            'need',
             'description',
             'intention',
+            'intention_phrase',
             'person_name',
             'passed_on',
             'location',

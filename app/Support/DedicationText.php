@@ -22,38 +22,10 @@ class DedicationText
             $lines[] = 'No public prayer requests are waiting at this time. May this practice still benefit all beings.';
         } else {
             foreach ($prayerRequests as $index => $prayerRequest) {
-                $lines[] = ($index + 1).'. '.$prayerRequest->title;
-
-                if ($prayerRequest->hasPersonDetails()) {
-                    $details = collect([
-                        $prayerRequest->person_name,
-                        $prayerRequest->passed_on ? 'Passed away '.$prayerRequest->passed_on->format('F j, Y') : null,
-                        $prayerRequest->location,
-                    ])->filter()->implode(' · ');
-
-                    if ($details !== '') {
-                        $lines[] = $details;
-                    }
-                }
-
-                $lines[] = $prayerRequest->description;
-
-                if (filled($prayerRequest->dedication_instructions)) {
-                    $lines[] = $prayerRequest->dedication_instructions;
-                }
-
-                if ($prayerRequest->hasRecitationGoal() || filled($prayerRequest->mantra_id)) {
-                    $requested = 'Requested: '.$prayerRequest->mantraDisplayName();
-
-                    if ($prayerRequest->hasRecitationGoal()) {
-                        $requested .= ' · '.number_format($prayerRequest->recitation_goal).' recitations';
-                    }
-
-                    $lines[] = $requested;
-                }
-
-                $lines[] = '';
+                $lines[] = ($index + 1).'. '.$prayerRequest->dedicationLine();
             }
+
+            $lines[] = '';
         }
 
         $lines[] = 'May all beings benefit from this virtue.';

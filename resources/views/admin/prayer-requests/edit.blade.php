@@ -3,7 +3,9 @@
     <form method="POST" action="{{ route('admin.prayer-requests.update', $prayerRequest) }}" enctype="multipart/form-data" class="surface mt-8 grid max-w-2xl gap-4 px-5 py-6">
         @csrf
         @method('PUT')
-        <label class="label">Title<input class="field mt-1" name="title" value="{{ old('title', $prayerRequest->title) }}"></label>
+        <label class="label">Who or what this is for<input class="field mt-1" name="title" value="{{ old('title', $prayerRequest->title) }}"></label>
+        <label class="label">Why prayers are needed<input class="field mt-1" name="need" maxlength="40" value="{{ old('need', $prayerRequest->need) }}"></label>
+        <label class="label">What they are praying for<input class="field mt-1" name="intention_phrase" maxlength="48" value="{{ old('intention_phrase', $prayerRequest->intention_phrase) }}"></label>
         <label class="label">Name of the person<input class="field mt-1" name="person_name" value="{{ old('person_name', $prayerRequest->person_name) }}"></label>
         <label class="label">Date they passed away<input class="field mt-1" type="date" name="passed_on" value="{{ old('passed_on', $prayerRequest->passed_on?->format('Y-m-d')) }}"></label>
         <label class="label">Location<input class="field mt-1" name="location" value="{{ old('location', $prayerRequest->location) }}"></label>

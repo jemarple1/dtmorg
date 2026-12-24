@@ -24,7 +24,7 @@ class StoreDedicationRequest extends FormRequest
         return array_merge(Honeypot::rules(), [
             'mantra_id' => ['required', 'exists:mantras,id'],
             'custom_mantra_name' => ['nullable', 'string', 'max:180'],
-            'recitation_count' => ['required', 'integer', 'min:1', 'max:10000000'],
+            'recitation_count' => ['nullable', 'integer', 'min:1', 'max:10000000'],
             'message' => ['nullable', 'string', 'max:500'],
             'name' => ['nullable', 'string', 'max:120'],
             'visibility' => ['required', Rule::enum(DedicationVisibility::class)],
