@@ -35,7 +35,23 @@ class BasicMantraMigrationTest extends TestCase
             'is_website_supplied' => true,
         ]);
         $this->assertSame(0, Mantra::query()->whereIn('slug', MantraCatalog::retiredSlugs())->where('is_active', true)->count());
-        $this->assertSame(9, Mantra::query()->where('is_website_supplied', true)->where('is_active', true)->count());
+        $this->assertDatabaseHas('mantras', [
+            'slug' => 'dedicate-daily-practice',
+            'category' => 'daily',
+            'is_website_supplied' => true,
+            'is_active' => true,
+        ]);
+        $this->assertDatabaseHas('mantras', [
+            'slug' => 'tonglen',
+            'category' => 'foundational',
+            'is_active' => true,
+        ]);
+        $this->assertDatabaseHas('mantras', [
+            'slug' => 'offering-lamps',
+            'category' => 'offering',
+            'is_active' => true,
+        ]);
+        $this->assertSame(20, Mantra::query()->where('is_website_supplied', true)->where('is_active', true)->count());
 
         $this->get(route('mantras.index'))
             ->assertOk()

@@ -71,7 +71,7 @@ class PrayerRequestController extends Controller
     {
         abort_unless($prayerRequest->isPubliclyVisible(), 404);
 
-        $prayerRequest->load(['mantra', 'dedications' => fn ($query) => $query->latest()->limit(12)]);
+        $prayerRequest->load(['mantra', 'dedications' => fn ($query) => $query->with('mantra')->latest()->limit(12)]);
         $prayerRequest->loadSum('dedications as dedicated_recitations', 'recitation_count');
 
         return view('prayer-requests.show', [

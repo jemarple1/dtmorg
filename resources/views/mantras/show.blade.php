@@ -1,6 +1,7 @@
 <x-layout :title="$mantra->name" :description="$mantra->description">
     <article class="mx-auto max-w-4xl px-4 py-8">
-        <p><a href="{{ route('mantras.index') }}">All practices</a></p>
+        <p><a href="{{ route('dedicate.index') }}">Dedicate Your Practice</a></p>
+        <p class="mt-3"><a href="{{ route('dedicate.show', $mantra) }}" class="btn-primary">Dedicate this practice toward today’s prayer requests</a></p>
         <h1 class="mantra-heading mt-4">{{ $mantra->name }}</h1>
         @if ($mantra->is_website_supplied)
             <p class="mt-2 text-sm text-muted">Supplied by this website</p>

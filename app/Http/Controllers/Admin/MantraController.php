@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreMantraRequest;
 use App\Http\Requests\Admin\UpdateMantraRequest;
 use App\Models\Mantra;
+use App\PracticeCategory;
 use App\Services\AuditLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
@@ -38,6 +39,7 @@ class MantraController extends Controller
         $data['is_custom_option'] = $request->boolean('is_custom_option');
         $data['is_website_supplied'] = true;
         $data['sort_order'] = $data['sort_order'] ?? 0;
+        $data['category'] = $data['category'] ?? PracticeCategory::Mantra->value;
 
         if ($request->hasFile('image')) {
             $data['image_path'] = $request->file('image')->store('mantras', 'public');

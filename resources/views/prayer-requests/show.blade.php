@@ -24,6 +24,7 @@
         @endif
 
         <p class="mt-4 text-sm text-muted">{{ $prayerRequest->intention->label() }} · {{ $prayerRequest->created_at->format('F j, Y') }} · Requested by {{ $prayerRequest->attribution() }}</p>
+        <p class="mt-2">Requested practice: {{ $prayerRequest->mantraDisplayName() }}@if ($prayerRequest->hasRecitationGoal()) · {{ number_format($prayerRequest->recitation_goal) }} recitations @endif</p>
         <p class="mt-4">{{ $prayerRequest->description }}</p>
 
         @if ($prayerRequest->dedication_instructions)
@@ -39,7 +40,7 @@
                 <p class="mt-2 text-sm text-muted">{{ $prayerRequest->goalProgressPercent() }}% of the goal. These counts are user-reported and are not a verification of merit.</p>
             </div>
         @else
-            <p class="mt-4 text-sm text-muted">{{ number_format($prayerRequest->dedicatedCount()) }} recitations have been dedicated toward this request. These counts are user-reported and are not a verification of merit.</p>
+            <p class="mt-4 text-sm text-muted">{{ number_format($prayerRequest->dedicatedCount()) }} {{ \Illuminate\Support\Str::plural('recitation', $prayerRequest->dedicatedCount()) }} {{ $prayerRequest->dedicatedCount() === 1 ? 'has' : 'have' }} been dedicated toward this request. These counts are user-reported and are not a verification of merit.</p>
         @endif
 
         <x-prayer-request-share :prayer-request="$prayerRequest" />
@@ -66,6 +67,9 @@
 
             @if ($prayerRequest->mantra)
                 <p class="mt-4">
+                    <a href="{{ route('dedicate.show', $prayerRequest->mantra) }}">Dedicate {{ $prayerRequest->mantra->name }} toward today’s prayer requests</a>
+                </p>
+                <p class="mt-2">
                     <a href="{{ route('mantras.show', ['mantra' => $prayerRequest->mantra, 'prayer' => $prayerRequest->slug]) }}">Make a commitment with {{ $prayerRequest->mantra->name }}</a>
                 </p>
             @endif
@@ -74,7 +78,7 @@
                 @csrf
                 <x-honeypot />
                 <h2 class="text-2xl text-space">Dedicate Merit</h2>
-                <label class="label" for="mantra_id">Mantra</label>
+                <label class="label" for="mantra_id">Practice</label>
                 <select class="field" id="mantra_id" name="mantra_id">
                     @foreach ($mantras as $mantra)
                         <option value="{{ $mantra->id }}" @selected($prayerRequest->mantra_id === $mantra->id)>{{ $mantra->name }}</option>
@@ -97,7 +101,7 @@
         <div class="mt-8">
             @foreach ($prayerRequest->dedications as $dedication)
                 <article class="border-t border-[#c9bda8] py-3">
-                    <p>{{ number_format($dedication->recitation_count) }} recitations · {{ $dedication->attribution() }}</p>
+                    <p>{{ $dedication->offeringSummary() }} · {{ $dedication->attribution() }}</p>
                     @if ($dedication->message)<p class="mt-2 text-muted">{{ $dedication->message }}</p>@endif
                 </article>
             @endforeach

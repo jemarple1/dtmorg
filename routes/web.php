@@ -17,6 +17,7 @@ use App\Http\Controllers\CommitmentManagementController;
 use App\Http\Controllers\CommunityUpdateController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CustomPracticeController;
+use App\Http\Controllers\DedicatePracticeController;
 use App\Http\Controllers\DedicationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MantraController;
@@ -37,7 +38,13 @@ Route::get('/contact', [ContactController::class, 'create'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:contact')->name('contact.store');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
-Route::get('/mantras', [MantraController::class, 'index'])->name('mantras.index');
+Route::get('/dedicate', [DedicatePracticeController::class, 'index'])->name('dedicate.index');
+Route::post('/dedicate/daily', [DedicatePracticeController::class, 'storeDaily'])->middleware('throttle:commitments')->name('dedicate.daily.store');
+Route::get('/dedicate/{mantra:slug}', [DedicatePracticeController::class, 'show'])->name('dedicate.show');
+Route::post('/dedicate/{mantra:slug}', [DedicatePracticeController::class, 'store'])->middleware('throttle:dedications')->name('dedicate.store');
+Route::get('/dedicate/{mantra:slug}/offered', [DedicatePracticeController::class, 'offered'])->name('dedicate.offered');
+
+Route::get('/mantras', [DedicatePracticeController::class, 'index'])->name('mantras.index');
 Route::get('/mantras/{mantra:slug}', [MantraController::class, 'show'])->name('mantras.show');
 
 Route::get('/commitments/new', [CommitmentController::class, 'create'])->name('commitments.create');

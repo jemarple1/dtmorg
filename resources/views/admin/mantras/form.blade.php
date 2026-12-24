@@ -14,6 +14,13 @@
         @endforeach
     </select>
 </label>
+<label class="label">Category
+    <select class="field mt-1" name="category">
+        @foreach (\App\PracticeCategory::cases() as $category)
+            <option value="{{ $category->value }}" @selected(old('category', $mantra?->category?->value ?? 'mantra') === $category->value)>{{ $category->label() }}</option>
+        @endforeach
+    </select>
+</label>
 <label class="label">Display order<input class="field mt-1" type="number" name="sort_order" value="{{ old('sort_order', $mantra?->sort_order ?? 0) }}"></label>
 <label class="label">Image<input class="field mt-1" type="file" name="image" accept="image/*"></label>
 <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $mantra?->is_active ?? true))> Active</label>

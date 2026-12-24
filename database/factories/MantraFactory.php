@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\MantraSection;
 use App\Models\Mantra;
+use App\PracticeCategory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -27,6 +28,7 @@ class MantraFactory extends Factory
             'description' => fake()->sentence(),
             'tradition_notes' => fake()->sentence(),
             'section' => MantraSection::Open,
+            'category' => PracticeCategory::Mantra,
             'is_custom_option' => false,
             'is_website_supplied' => true,
             'is_active' => true,
@@ -48,6 +50,30 @@ class MantraFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'is_active' => false,
+        ]);
+    }
+
+    public function daily(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'name' => 'Dedicate your daily practice',
+            'slug' => 'dedicate-daily-practice',
+            'category' => PracticeCategory::Daily,
+            'sort_order' => 0,
+        ]);
+    }
+
+    public function foundational(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'category' => PracticeCategory::Foundational,
+        ]);
+    }
+
+    public function offering(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'category' => PracticeCategory::Offering,
         ]);
     }
 }

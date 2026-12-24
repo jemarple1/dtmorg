@@ -7,6 +7,7 @@ use App\MantraSection;
 use App\Models\CustomPractice;
 use App\Models\CustomPracticeLike;
 use App\Models\Mantra;
+use App\PracticeCategory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -89,6 +90,7 @@ class CustomPracticeController extends Controller
                     ? 'This user-generated practice may require transmission from a qualified teacher.'
                     : 'This user-generated practice was shared by a member of the community.',
                 'section' => $requiresTransmission ? MantraSection::Transmission : MantraSection::Open,
+                'category' => PracticeCategory::Mantra,
                 'is_custom_option' => false,
                 'is_website_supplied' => false,
                 'custom_practice_id' => $practice->id,

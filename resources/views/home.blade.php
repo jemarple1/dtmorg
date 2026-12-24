@@ -1,14 +1,6 @@
 <x-layout title="Dedicate the Merit" description="Prayer requests come first. Submit your practice, receive the requests by email each day, and dedicate the merit.">
     <div class="mx-auto max-w-4xl px-4 py-8">
-        <h1 class="text-4xl text-space md:text-5xl">Dedicate the Merit</h1>
-        <p class="mt-2 font-display text-2xl text-fire">Prayer requests first. Then the practice you offer.</p>
-        <hr class="page-rule">
-        <p>Read the prayer requests. Submit the practice you are already doing. Each day we email those requests so you can dedicate the merit.</p>
-        <p class="mt-5">
-            <a href="{{ route('prayer-requests.create') }}" class="btn-secondary">Submit a prayer request</a>
-        </p>
-
-        <h2 class="mt-10 text-3xl text-fire">Prayer requests</h2>
+        <h1 class="text-3xl text-fire">Prayer requests</h1>
         <hr class="page-rule">
         <p>A request may be for a loved one, your own path, a project, or another sincere intention. <a href="{{ route('prayer-requests.index') }}">See all prayer requests</a></p>
         <ul class="plain-list mt-4">
@@ -34,25 +26,52 @@
                 <li>No public prayer requests are waiting at this time.</li>
             @endforelse
         </ul>
-
-        <h2 class="mt-10 text-3xl text-space">Offer your practice</h2>
-        <hr class="page-rule">
-        <p>Already practicing? Submit that commitment here. We will email the prayer requests every day. Open the email, read the requests, recite, then click <strong>Dedicate</strong> to confirm today’s mantras.</p>
-        <p class="mt-4">
-            <a href="{{ route('mantras.index') }}" class="btn-primary">Submit a commitment</a>
+        <p class="mt-5">
+            <a href="{{ route('prayer-requests.create') }}" class="btn-secondary">Submit a prayer request</a>
         </p>
 
-        <x-commitment-practice-flow />
-
-        <h2 class="mt-10 text-3xl text-space">Practices</h2>
+        <h2 class="mt-10 text-3xl text-space">Dedicate Your Practice</h2>
         <hr class="page-rule">
-        <p>These are the dharma practices people commit to and dedicate. Website practices are supplied here. Other options are shared by members and ordered by likes.</p>
-        <p class="mt-3 text-sm text-muted">Supplied by this website</p>
+        <p>After the prayer requests, dedicate a practice. The daily list is the main path. Then come foundational practices, offerings, and mantras.</p>
+
+        @if ($dailyPractice)
+            <section class="daily-practice-card mt-6">
+                <p class="text-sm text-muted">Largest and most popular</p>
+                <h3 class="mt-2 text-3xl text-space">{{ $dailyPractice->name }}</h3>
+                <p class="mt-3">{{ $dailyPractice->description }}</p>
+                <p class="mt-4">
+                    <a href="{{ route('dedicate.show', $dailyPractice) }}" class="btn-primary">Dedicate your daily practice</a>
+                </p>
+            </section>
+        @endif
+
+        <h3 class="mt-8 text-2xl text-space">Foundational practices</h3>
+        <ul class="plain-list mt-4">
+            @foreach ($foundationalPractices as $practice)
+                <li>
+                    <a href="{{ route('dedicate.show', $practice) }}" class="font-display text-2xl">{{ $practice->name }}</a>
+                    <p>{{ $practice->description }}</p>
+                </li>
+            @endforeach
+        </ul>
+
+        <h3 class="mt-8 text-2xl text-space">Offering practices</h3>
+        <ul class="plain-list mt-4">
+            @foreach ($offeringPractices as $practice)
+                <li>
+                    <a href="{{ route('dedicate.show', $practice) }}" class="font-display text-2xl">{{ $practice->name }}</a>
+                    <p>{{ $practice->description }}</p>
+                </li>
+            @endforeach
+        </ul>
+
+        <h3 class="mt-8 text-2xl text-space">Mantras and community practices</h3>
+        <p class="mt-2"><a href="{{ route('dedicate.index') }}">See all practices to dedicate</a></p>
         <ul class="plain-list mt-4">
             @forelse ($mantras as $mantra)
                 @php($yearlyGoal = $yearlyGoals[$mantra->id])
                 <li>
-                    <a href="{{ route('mantras.show', $mantra) }}" class="font-display text-2xl">{{ $mantra->name }}</a>
+                    <a href="{{ route('dedicate.show', $mantra) }}" class="font-display text-2xl">{{ $mantra->name }}</a>
                     <p class="text-sm text-muted">Supplied by this website</p>
                     <div class="mt-2">
                         <x-yearly-mantra-goal
@@ -65,7 +84,7 @@
                     </div>
                 </li>
             @empty
-                <li>Practices will appear here when they are published.</li>
+                <li>Mantras will appear here when they are published.</li>
             @endforelse
         </ul>
 
@@ -88,7 +107,7 @@
         <ul class="plain-list mt-4">
             @forelse ($openUserPractices as $practice)
                 <li>
-                    <a href="{{ $practice->mantra ? route('mantras.show', $practice->mantra) : route('custom-practices.show', $practice) }}" class="font-display text-2xl">{{ $practice->title }}</a>
+                    <a href="{{ $practice->mantra ? route('dedicate.show', $practice->mantra) : route('custom-practices.show', $practice) }}" class="font-display text-2xl">{{ $practice->title }}</a>
                     <p>{{ \Illuminate\Support\Str::limit($practice->description, 180) }}</p>
                     <p class="text-sm text-muted">{{ $practice->likes_count }} {{ \Illuminate\Support\Str::plural('heart', $practice->likes_count) }}</p>
                 </li>
@@ -100,7 +119,7 @@
         <ul class="plain-list mt-4">
             @forelse ($transmissionUserPractices as $practice)
                 <li>
-                    <a href="{{ $practice->mantra ? route('mantras.show', $practice->mantra) : route('custom-practices.show', $practice) }}" class="font-display text-2xl">{{ $practice->title }}</a>
+                    <a href="{{ $practice->mantra ? route('dedicate.show', $practice->mantra) : route('custom-practices.show', $practice) }}" class="font-display text-2xl">{{ $practice->title }}</a>
                     <p>{{ \Illuminate\Support\Str::limit($practice->description, 180) }}</p>
                     <p class="text-sm text-muted">{{ $practice->likes_count }} {{ \Illuminate\Support\Str::plural('heart', $practice->likes_count) }} · May require transmission</p>
                 </li>

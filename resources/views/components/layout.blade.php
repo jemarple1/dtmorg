@@ -48,8 +48,7 @@
             </div>
             <nav id="site-nav" class="mt-3 flex-col gap-2 text-base md:flex md:flex-row md:flex-wrap md:gap-x-5" :class="open ? 'flex' : 'hidden md:flex'">
                 <a href="{{ route('prayer-requests.index') }}" class="text-[#f0d78a]">Prayer Requests</a>
-                <a href="{{ route('mantras.index') }}" class="text-[#fffdf8]">Practices</a>
-                <a href="{{ route('custom-practices.index') }}" class="text-[#fffdf8]">User Practices</a>
+                <a href="{{ route('dedicate.index') }}" class="text-[#fffdf8]">Dedicate Your Practice</a>
                 <a href="{{ route('community-updates.index') }}" class="text-[#fffdf8]">Community Updates</a>
                 @auth
                     <a href="{{ route('account') }}" class="text-[#fffdf8]">Account</a>

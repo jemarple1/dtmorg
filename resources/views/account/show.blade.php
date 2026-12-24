@@ -14,7 +14,7 @@
                     <p class="text-sm text-muted">{{ $commitment->starts_on->format('F j, Y') }} to {{ $commitment->ends_on->format('F j, Y') }}</p>
                 </li>
             @empty
-                <li>You have no commitments linked to this account yet. <a href="{{ route('mantras.index') }}">Make a commitment</a>.</li>
+                <li>You have no commitments linked to this account yet. <a href="{{ route('dedicate.index') }}">Dedicate your practice</a>.</li>
             @endforelse
         </ul>
 

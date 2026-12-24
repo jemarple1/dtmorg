@@ -439,4 +439,19 @@
     .practice-email-points li + li {
         margin-top: 0.3rem;
     }
+
+    .daily-practice-card {
+        padding: 1.5rem 1.4rem 1.6rem;
+        border: 2px solid #1d4e89;
+        background: #eef5fb;
+        box-shadow: inset 0 8px 0 #1d4e89;
+    }
+
+    .dedication-text {
+        min-height: 18rem;
+        white-space: pre-wrap;
+        font-family: var(--font-sans);
+        line-height: 1.55;
+        background: #fffdf8;
+    }
 }

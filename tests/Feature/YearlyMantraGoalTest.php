@@ -47,7 +47,7 @@ class YearlyMantraGoalTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Practices')
+            ->assertSee('Dedicate Your Practice')
             ->assertSee('Green Tara mantra')
             ->assertSee('1,080,000');
     }

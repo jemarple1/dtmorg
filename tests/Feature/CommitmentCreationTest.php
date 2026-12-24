@@ -72,6 +72,6 @@ class CommitmentCreationTest extends TestCase
     public function test_commitment_start_page_sends_visitors_to_the_mantra_library(): void
     {
         $this->get(route('commitments.create'))
-            ->assertRedirect(route('mantras.index'));
+            ->assertRedirect(route('dedicate.index'));
     }
 }

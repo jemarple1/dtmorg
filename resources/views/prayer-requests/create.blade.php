@@ -42,9 +42,9 @@
                 @error('photo') <p class="mt-1 text-sm text-fire">{{ $message }}</p> @enderror
             </div>
             <div>
-                <label class="label" for="recitation_goal">Recitation goal <span class="text-muted">(optional)</span></label>
+                <label class="label" for="recitation_goal">Requested recitation or offering count <span class="text-muted">(optional)</span></label>
                 <input class="field" id="recitation_goal" type="number" min="1" name="recitation_goal" value="{{ old('recitation_goal') }}">
-                <p class="mt-1 text-sm text-muted">If you set a goal, the public page will show progress toward that number of recitations.</p>
+                <p class="mt-1 text-sm text-muted">You may ask the community to complete a certain recitation or offering. If you set a count, the public page will show progress toward that number.</p>
                 @error('recitation_goal') <p class="mt-1 text-sm text-fire">{{ $message }}</p> @enderror
             </div>
             <div>
@@ -61,7 +61,7 @@
                 </select>
             </div>
             <div>
-                <label class="label" for="mantra_id">Requested mantra</label>
+                <label class="label" for="mantra_id">Requested practice or recitation</label>
                 <select class="field" id="mantra_id" name="mantra_id" x-model="mantraId">
                     @foreach ($mantras as $mantra)
                         <option value="{{ $mantra->id }}">{{ $mantra->name }}</option>

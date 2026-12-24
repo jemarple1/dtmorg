@@ -12,8 +12,16 @@ class MantraLibraryTest extends TestCase
 {
     public function test_mantra_library_lists_website_supplied_sutric_practices(): void
     {
-        $this->get(route('mantras.index'))
+        $this->get(route('dedicate.index'))
             ->assertOk()
+            ->assertSee('Dedicate Your Practice')
+            ->assertSee('Dedicate your daily practice')
+            ->assertSee('Foundational practices')
+            ->assertSee('Refuge')
+            ->assertSee('Tonglen')
+            ->assertSee('Offering practices')
+            ->assertSee('Offering lamps')
+            ->assertSee('Sang and incense')
             ->assertSee('Open to all: Core Sutric Dhāraṇīs')
             ->assertSee('Sūtra of Boundless Life')
             ->assertSee('Medicine Buddha Dhāraṇī')
@@ -72,7 +80,7 @@ class MantraLibraryTest extends TestCase
             'liker_key' => 'guest:three',
         ]);
 
-        $response = $this->get(route('mantras.index'))->assertOk();
+        $response = $this->get(route('dedicate.index'))->assertOk();
         $content = $response->getContent();
 
         $this->assertNotFalse($content);

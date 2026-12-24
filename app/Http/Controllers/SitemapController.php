@@ -14,6 +14,7 @@ class SitemapController extends Controller
     {
         $urls = collect([
             route('home'),
+            route('dedicate.index'),
             route('mantras.index'),
             route('prayer-requests.index'),
             route('prayer-requests.create'),

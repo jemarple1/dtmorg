@@ -8,7 +8,8 @@
             <p class="notice-transmission mt-4">This practice may require transmission from a qualified teacher.</p>
         @endif
         @if ($practice->mantra)
-            <p class="mt-4"><a href="{{ route('mantras.show', $practice->mantra) }}" class="btn-primary">Submit a commitment</a></p>
+            <p class="mt-4"><a href="{{ route('dedicate.show', $practice->mantra) }}" class="btn-primary">Dedicate this practice</a></p>
+            <p class="mt-3"><a href="{{ route('mantras.show', $practice->mantra) }}">Submit a commitment</a></p>
         @endif
         @if ($practice->practice_text)
             <p class="mantra-transliteration mt-4">{{ $practice->practice_text }}</p>

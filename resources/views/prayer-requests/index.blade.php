@@ -16,9 +16,9 @@
                         </p>
                     @endif
                     <p>{{ \Illuminate\Support\Str::limit($prayerRequest->description, 220) }}</p>
-                    <p class="text-sm text-muted">{{ $prayerRequest->intention->label() }} · {{ $prayerRequest->mantraDisplayName() }} · {{ $prayerRequest->created_at->format('F j, Y') }} · {{ $prayerRequest->attribution() }}</p>
+                    <p class="text-sm text-muted">{{ $prayerRequest->intention->label() }} · Requested {{ $prayerRequest->mantraDisplayName() }} · {{ $prayerRequest->created_at->format('F j, Y') }} · {{ $prayerRequest->attribution() }}</p>
                     @if ($prayerRequest->hasRecitationGoal())
-                        <p class="text-sm text-muted">{{ number_format($prayerRequest->dedicatedCount()) }} of {{ number_format($prayerRequest->recitation_goal) }} recitations</p>
+                        <p class="text-sm text-muted">Requested {{ number_format($prayerRequest->recitation_goal) }} recitations · {{ number_format($prayerRequest->dedicatedCount()) }} dedicated so far</p>
                         <div class="progress-track mt-2"><div class="progress-fill" style="width: {{ $prayerRequest->goalProgressPercent() }}%"></div></div>
                     @else
                         <p class="text-sm text-muted">{{ number_format($prayerRequest->dedicatedCount()) }} recitations dedicated</p>

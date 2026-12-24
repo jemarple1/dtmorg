@@ -70,6 +70,35 @@ class MeritDedication extends Model
         return 'Anonymous';
     }
 
+    public function practiceName(): string
+    {
+        if ($this->mantra?->is_custom_option && filled($this->custom_mantra_name)) {
+            return $this->custom_mantra_name;
+        }
+
+        return $this->mantra?->name ?? 'Practice';
+    }
+
+    public function offeringSummary(): string
+    {
+        $practice = $this->practiceName();
+        $category = $this->mantra?->category;
+
+        if ($category?->usesRecitationCount() && $this->recitation_count > 1) {
+            return number_format($this->recitation_count).' recitations of '.$practice;
+        }
+
+        if ($category?->usesRecitationCount()) {
+            return number_format($this->recitation_count).' recitation of '.$practice;
+        }
+
+        if ($this->recitation_count > 1) {
+            return 'Offered '.$practice.' '.$this->recitation_count.' times';
+        }
+
+        return 'Offered '.$practice;
+    }
+
     #[Scope]
     protected function unaffiliated(Builder $query): Builder
     {

@@ -11,7 +11,7 @@ class CommitmentController extends Controller
 {
     public function create(): RedirectResponse
     {
-        return redirect()->route('mantras.index');
+        return redirect()->route('dedicate.index');
     }
 
     public function store(StoreCommitmentRequest $request, CreateCommitmentAction $create): RedirectResponse
@@ -33,7 +33,7 @@ class CommitmentController extends Controller
     public function confirmation(): View|RedirectResponse
     {
         if (! session()->has('commitment_confirmation')) {
-            return redirect()->route('mantras.index');
+            return redirect()->route('dedicate.index');
         }
 
         return view('commitments.confirmation', [

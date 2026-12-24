@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\MantraSection;
+use App\PracticeCategory;
 use Database\Factories\MantraFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -25,6 +26,7 @@ use Illuminate\Support\Str;
     'reference_url',
     'youtube_url',
     'section',
+    'category',
     'image_path',
     'is_custom_option',
     'is_website_supplied',
@@ -56,6 +58,7 @@ class Mantra extends Model
             'is_active' => 'boolean',
             'sort_order' => 'integer',
             'section' => MantraSection::class,
+            'category' => PracticeCategory::class,
         ];
     }
 
@@ -125,6 +128,16 @@ class Mantra extends Model
         return $this->section === MantraSection::Transmission;
     }
 
+    public function isDailyPractice(): bool
+    {
+        return $this->category === PracticeCategory::Daily;
+    }
+
+    public function usesRecitationCount(): bool
+    {
+        return $this->category?->usesRecitationCount() ?? true;
+    }
+
     /**
      * Website practices first, then user-generated practices ordered by likes.
      *
@@ -132,7 +145,23 @@ class Mantra extends Model
      */
     public static function commitmentOptions(): Collection
     {
-        $websiteMantras = static::query()->active()->websiteSupplied()->ordered()->get();
+        $websiteMantras = static::query()
+            ->active()
+            ->websiteSupplied()
+            ->where('category', '!=', PracticeCategory::Daily)
+            ->ordered()
+            ->get()
+            ->sortBy(fn (Mantra $mantra): string => sprintf(
+                '%d-%05d-%s',
+                match ($mantra->category) {
+                    PracticeCategory::Foundational => 0,
+                    PracticeCategory::Offering => 1,
+                    default => 2,
+                },
+                $mantra->sort_order,
+                $mantra->name,
+            ))
+            ->values();
 
         $userMantras = CustomPractice::query()
             ->active()

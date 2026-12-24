@@ -8,6 +8,7 @@ use App\Models\CustomPractice;
 use App\Models\Mantra;
 use App\Models\PrayerRequest;
 use App\Models\SocialPost;
+use App\PracticeCategory;
 use App\Services\SettingStore;
 use App\Services\YearlyMantraAccumulation;
 use Illuminate\View\View;
@@ -16,7 +17,11 @@ class HomeController extends Controller
 {
     public function __invoke(SettingStore $settings, YearlyMantraAccumulation $yearlyAccumulation): View
     {
-        $mantras = Mantra::query()->active()->websiteSupplied()->ordered()->get();
+        $websitePractices = Mantra::query()->active()->websiteSupplied()->ordered()->get();
+        $mantras = $websitePractices
+            ->where('category', PracticeCategory::Mantra)
+            ->where('is_custom_option', false)
+            ->values();
         $userPractices = CustomPractice::query()
             ->active()
             ->with('mantra')
@@ -30,6 +35,15 @@ class HomeController extends Controller
                 'prayers' => PrayerRequest::query()->count(),
                 'completed' => Commitment::query()->where('status', CommitmentStatus::Completed)->count(),
             ],
+            'dailyPractice' => $websitePractices->first(
+                fn (Mantra $practice): bool => $practice->category === PracticeCategory::Daily,
+            ),
+            'foundationalPractices' => $websitePractices
+                ->where('category', PracticeCategory::Foundational)
+                ->values(),
+            'offeringPractices' => $websitePractices
+                ->where('category', PracticeCategory::Offering)
+                ->values(),
             'mantras' => $mantras,
             'openUserPractices' => $userPractices->where('requires_transmission', false)->values(),
             'transmissionUserPractices' => $userPractices->where('requires_transmission', true)->values(),

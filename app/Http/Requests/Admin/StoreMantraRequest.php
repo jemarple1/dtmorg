@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use App\MantraSection;
+use App\PracticeCategory;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -28,6 +29,7 @@ class StoreMantraRequest extends FormRequest
             'reference_url' => ['nullable', 'url', 'max:255'],
             'youtube_url' => ['nullable', 'url', 'max:255', 'regex:/^https?:\/\/((www|m)\.)?(youtube\.com|youtu\.be)\//i'],
             'section' => ['required', Rule::enum(MantraSection::class)],
+            'category' => ['nullable', Rule::enum(PracticeCategory::class)],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'is_custom_option' => ['sometimes', 'boolean'],
             'is_active' => ['sometimes', 'boolean'],
