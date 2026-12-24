@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Actions\StorePrayerRequestPhotoAction;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdatePrayerRequestRequest;
 use App\Jobs\SendPrayerRequestNotificationJob;
@@ -11,7 +12,6 @@ use App\PrayerRequestStatus;
 use App\Services\AuditLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class PrayerRequestController extends Controller
@@ -43,17 +43,13 @@ class PrayerRequestController extends Controller
         ]);
     }
 
-    public function update(UpdatePrayerRequestRequest $request, PrayerRequest $prayerRequest, AuditLogger $audit): RedirectResponse
+    public function update(UpdatePrayerRequestRequest $request, PrayerRequest $prayerRequest, AuditLogger $audit, StorePrayerRequestPhotoAction $storePhoto): RedirectResponse
     {
         $data = $request->safe()->except('photo');
         $data['is_featured'] = $request->boolean('is_featured');
 
         if ($request->hasFile('photo')) {
-            if ($prayerRequest->photo_path) {
-                Storage::disk('public')->delete($prayerRequest->photo_path);
-            }
-
-            $data['photo_path'] = $request->file('photo')->store('prayer-requests', 'public');
+            $storePhoto->handle($prayerRequest, $request->file('photo'));
         }
 
         if ($data['status'] === PrayerRequestStatus::Approved->value && ! $prayerRequest->approved_at) {

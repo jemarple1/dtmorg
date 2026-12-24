@@ -11,6 +11,8 @@ use Illuminate\Support\Str;
 
 class CreatePrayerRequestAction
 {
+    public function __construct(private StorePrayerRequestPhotoAction $storePhoto) {}
+
     /**
      * @param  array<string, mixed>  $data
      */
@@ -30,7 +32,7 @@ class CreatePrayerRequestAction
 
         $email = filled($data['email'] ?? null) ? strtolower(trim($data['email'])) : null;
 
-        return PrayerRequest::query()->create([
+        $prayerRequest = PrayerRequest::query()->create([
             'user_id' => $data['user_id'] ?? null,
             'slug' => $slug,
             'title' => $data['title'],
@@ -47,12 +49,18 @@ class CreatePrayerRequestAction
             'passed_on' => $data['passed_on'] ?? null,
             'location' => $data['location'] ?? null,
             'recitation_goal' => $data['recitation_goal'] ?? null,
-            'photo_path' => $photo instanceof UploadedFile ? $photo->store('prayer-requests', 'public') : null,
+            'photo_path' => null,
             'email' => $email,
             'email_hash' => $email ? CommitmentTokenService::hashEmail($email) : null,
             'display_preference' => $data['display_preference'],
             'consent_to_publish' => (bool) $data['consent_to_publish'],
             'status' => PrayerRequestStatus::Pending,
         ]);
+
+        if ($photo instanceof UploadedFile) {
+            $this->storePhoto->handle($prayerRequest, $photo);
+        }
+
+        return $prayerRequest->refresh();
     }
 }

@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
 #[Fillable([
@@ -112,6 +113,14 @@ class PrayerRequest extends Model
     public function dedications(): HasMany
     {
         return $this->hasMany(MeritDedication::class);
+    }
+
+    /**
+     * @return HasOne<PrayerRequestPhoto, $this>
+     */
+    public function photo(): HasOne
+    {
+        return $this->hasOne(PrayerRequestPhoto::class);
     }
 
     public function isPubliclyVisible(): bool
@@ -219,7 +228,7 @@ class PrayerRequest extends Model
             return null;
         }
 
-        return asset('storage/'.$this->photo_path);
+        return route('prayer-requests.photo', $this);
     }
 
     public function shareUrl(): string

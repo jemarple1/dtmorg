@@ -23,6 +23,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MantraController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PrayerRequestController;
+use App\Http\Controllers\PrayerRequestPhotoController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\EnsurePracticeVisitorCookie;
 use App\Http\Middleware\EnsureUserIsAdmin;
@@ -55,6 +56,7 @@ Route::get('/prayer-requests', [PrayerRequestController::class, 'index'])->name(
 Route::get('/prayer-requests/new', [PrayerRequestController::class, 'create'])->name('prayer-requests.create');
 Route::post('/prayer-requests', [PrayerRequestController::class, 'store'])->middleware('throttle:prayer-requests')->name('prayer-requests.store');
 Route::get('/prayer-requests/received', [PrayerRequestController::class, 'received'])->name('prayer-requests.received');
+Route::get('/prayer-requests/{prayerRequest:slug}/photo', PrayerRequestPhotoController::class)->name('prayer-requests.photo');
 Route::get('/prayer-requests/{prayerRequest:slug}', [PrayerRequestController::class, 'show'])->name('prayer-requests.show');
 Route::post('/prayer-requests/{prayerRequest:slug}/dedications', [DedicationController::class, 'store'])
     ->middleware('throttle:dedications')

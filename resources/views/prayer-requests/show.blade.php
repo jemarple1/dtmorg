@@ -53,19 +53,30 @@
             <h2 class="text-3xl text-air">Practice</h2>
             <hr class="page-rule">
             <div class="notice-prayers">
-                <p class="font-display text-xl font-bold text-space">How to practice {{ $prayerRequest->mantraDisplayName() }}</p>
-                @if ($prayerRequest->mantra?->transliteration)
-                    <p class="mantra-transliteration mt-3">{{ $prayerRequest->mantra->transliteration }}</p>
-                @endif
-                <p class="mt-3">Sit quietly, bring {{ $prayerRequest->subjectName() }} and all beings to mind, and recite with a sincere heart. When you finish, dedicate the merit toward this request.</p>
-                @if ($prayerRequest->mantra?->description)
-                    <p class="mt-3">{{ $prayerRequest->mantra->description }}</p>
-                @endif
-                @if ($prayerRequest->mantra?->tradition_notes)
-                    <p class="mt-3">{{ $prayerRequest->mantra->tradition_notes }}</p>
-                @endif
-                @if ($prayerRequest->mantra?->requiresTransmissionNote())
-                    <p class="notice-transmission mt-3">This practice may require empowerment, reading transmission, or instruction from a qualified teacher. Please follow the guidance of your lineage.</p>
+                @if ($prayerRequest->mantra)
+                    <p class="font-display text-xl font-bold text-space">How to practice {{ $prayerRequest->mantraDisplayName() }}</p>
+                    @if ($prayerRequest->mantra->transliteration)
+                        <p class="mantra-transliteration mt-3">{{ $prayerRequest->mantra->transliteration }}</p>
+                    @endif
+                    <p class="mt-3">
+                        @if ($prayerRequest->mantra->transliteration)
+                            Sit quietly, bring {{ $prayerRequest->subjectName() }} and all beings to mind, and recite with a sincere heart. When you finish, dedicate the merit toward this request.
+                        @else
+                            Bring {{ $prayerRequest->subjectName() }} and all beings to mind, complete this practice, and dedicate the merit toward this request.
+                        @endif
+                    </p>
+                    @if ($prayerRequest->mantra->description)
+                        <p class="mt-3">{{ $prayerRequest->mantra->description }}</p>
+                    @endif
+                    @if ($prayerRequest->mantra->tradition_notes)
+                        <p class="mt-3">{{ $prayerRequest->mantra->tradition_notes }}</p>
+                    @endif
+                    @if ($prayerRequest->mantra->requiresTransmissionNote())
+                        <p class="notice-transmission mt-3">This practice may require empowerment, reading transmission, or instruction from a qualified teacher. Please follow the guidance of your lineage.</p>
+                    @endif
+                @else
+                    <p class="font-display text-xl font-bold text-space">Offer any sincere practice</p>
+                    <p class="mt-3">No specific practice was requested. Offer the practice you already do. Bring {{ $prayerRequest->subjectName() }} and all beings to mind, complete the practice, and dedicate the merit toward this request.</p>
                 @endif
             </div>
 

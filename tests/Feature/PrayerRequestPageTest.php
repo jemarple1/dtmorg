@@ -47,6 +47,8 @@ class PrayerRequestPageTest extends TestCase
         $this->assertSame(10000, $prayerRequest->recitation_goal);
         $this->assertNotNull($prayerRequest->photo_path);
         Storage::disk('public')->assertExists($prayerRequest->photo_path);
+        $this->assertNotNull($prayerRequest->photo);
+        $this->assertSame('image/jpeg', $prayerRequest->photo->mime);
     }
 
     public function test_non_image_photo_is_rejected(): void
@@ -136,6 +138,24 @@ class PrayerRequestPageTest extends TestCase
             ->assertSee('recitations have been dedicated toward this request')
             ->assertDontSee('of the goal')
             ->assertDontSee('role="progressbar"', false);
+    }
+
+    public function test_public_page_offers_any_sincere_practice_when_none_was_requested(): void
+    {
+        $prayerRequest = PrayerRequest::factory()->approved()->create([
+            'title' => 'Kevin Wimer',
+            'person_name' => 'Kevin Wimer',
+            'need' => 'Stage 4 Cancer',
+            'intention_phrase' => 'Healing',
+            'mantra_id' => null,
+        ]);
+
+        $this->get(route('prayer-requests.show', $prayerRequest))
+            ->assertOk()
+            ->assertSee('Offer any sincere practice')
+            ->assertSee('No specific practice was requested. Offer the practice you already do.')
+            ->assertDontSee('How to practice Any sincere practice')
+            ->assertDontSee('recite with a sincere heart');
     }
 
     public function test_public_page_escapes_person_name_and_location(): void
