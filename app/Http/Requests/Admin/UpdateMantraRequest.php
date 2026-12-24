@@ -21,7 +21,7 @@ class UpdateMantraRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:180'],
             'slug' => ['required', 'string', 'max:180', Rule::unique('mantras', 'slug')->ignore($this->route('mantra'))],
-            'transliteration' => ['nullable', 'string', 'max:255'],
+            'transliteration' => ['nullable', 'string', 'max:4000'],
             'description' => ['nullable', 'string', 'max:4000'],
             'tradition_notes' => ['nullable', 'string', 'max:4000'],
             'source_sutra' => ['nullable', 'string', 'max:255'],

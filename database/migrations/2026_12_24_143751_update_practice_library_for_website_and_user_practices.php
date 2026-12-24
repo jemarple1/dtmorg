@@ -13,6 +13,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('mantras', function (Blueprint $table) {
+            $table->text('transliteration')->nullable()->change();
+        });
+
+        Schema::table('mantras', function (Blueprint $table) {
             if (! Schema::hasColumn('mantras', 'is_website_supplied')) {
                 $table->boolean('is_website_supplied')->default(false)->after('is_custom_option');
             }

@@ -13,6 +13,7 @@ class BasicMantraMigrationTest extends TestCase
         $this->assertDatabaseHas('mantras', [
             'slug' => 'sutra-boundless-life',
             'name' => 'Sūtra of Boundless Life',
+            'transliteration' => 'oṃ namo bhagavate aparimitāyur-jñāna-suviniścita-tejo-rājāya tathāgatāya arhate samyak saṃbuddhāya | tadyathā | oṃ puṇye puṇye mahā-puṇye \'parimita-puṇye \'parimita-puṇya-jñāna-saṃbhāropacite | oṃ sarva-saṃskāra-pariśuddhe dharmate gagana-samudgate svabhāva-viśuddhe mahā-naya-parivāre svāhā',
             'section' => 'open',
             'is_website_supplied' => true,
             'is_active' => true,

@@ -21,7 +21,7 @@ class StoreMantraRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:180'],
             'slug' => ['nullable', 'string', 'max:180', 'unique:mantras,slug'],
-            'transliteration' => ['nullable', 'string', 'max:255'],
+            'transliteration' => ['nullable', 'string', 'max:4000'],
             'description' => ['nullable', 'string', 'max:4000'],
             'tradition_notes' => ['nullable', 'string', 'max:4000'],
             'source_sutra' => ['nullable', 'string', 'max:255'],
