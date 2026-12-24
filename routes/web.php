@@ -148,6 +148,7 @@ Route::prefix('admin')->middleware(['auth', EnsureUserIsAdmin::class])->name('ad
     Route::get('/posts/{post:id}/preview', [SocialPostController::class, 'preview'])->name('posts.preview');
 
     Route::get('/emails', [EmailController::class, 'index'])->name('emails.index');
+    Route::post('/emails/test', [EmailController::class, 'sendTest'])->middleware('throttle:5,1')->name('emails.test');
     Route::post('/emails/{emailLog}/retry', [EmailController::class, 'retry'])->name('emails.retry');
     Route::put('/emails', [EmailController::class, 'update'])->name('emails.update');
 
