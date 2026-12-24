@@ -1,9 +1,9 @@
-<x-layout title="Mantras" description="Core sutric dhāraṇīs open to all, and other practices that may require transmission.">
+<x-layout title="Practices" description="Submit your current practice. Receive prayer requests by email each day, then dedicate.">
     <div class="mx-auto max-w-4xl px-4 py-8">
-        <h1 class="text-4xl text-space">Mantras</h1>
+        <h1 class="text-4xl text-space">Practices</h1>
         <hr class="page-rule">
-        <p>This community is non-sectarian and open to all within the Vajrayana tradition. Mantra practices are taken from the sutras primarily, but one can use whatever text one practices regularly.</p>
-        <p class="mt-3">Choose a practice to read about it and make a commitment. A commitment on a mantra page is offered toward all prayer requests.</p>
+        <p>Submit the practice you are already doing. Each day we email the prayer requests so you can dedicate the merit.</p>
+        <p class="mt-3">Open a practice, enter your commitment, and click Dedicate in the daily email to confirm today’s mantras.</p>
 
         <x-commitment-practice-flow />
 
@@ -59,5 +59,6 @@
         @endif
 
         <p class="mt-8">Signed-in members may also <a href="{{ route('custom-practices.index') }}">share a custom commitment practice</a>. Anyone may heart those practices without signing in.</p>
+        <p class="mt-4 text-sm text-muted">This community is non-sectarian and open to all within the Vajrayana tradition.</p>
     </div>
 </x-layout>

@@ -1,6 +1,6 @@
 @props([
     'title' => 'Dedicate the Merit',
-    'description' => 'A non-sectarian Vajrayana community for mantra accumulation and dedication of merit. Open to all.',
+    'description' => 'Prayer requests come first. Submit your practice, receive the requests by email each day, and dedicate the merit.',
     'canonical' => url()->current(),
     'image' => null,
 ])
@@ -41,8 +41,8 @@
                 <button type="button" class="md:hidden text-[#f0d78a] underline" @click="open = !open" :aria-expanded="open.toString()" aria-controls="site-nav">Menu</button>
             </div>
             <nav id="site-nav" class="mt-3 flex-col gap-2 text-base md:flex md:flex-row md:flex-wrap md:gap-x-5" :class="open ? 'flex' : 'hidden md:flex'">
-                <a href="{{ route('mantras.index') }}" class="text-[#f0d78a]">Make a Commitment</a>
-                <a href="{{ route('prayer-requests.index') }}" class="text-[#fffdf8]">Prayer Requests</a>
+                <a href="{{ route('prayer-requests.index') }}" class="text-[#f0d78a]">Prayer Requests</a>
+                <a href="{{ route('mantras.index') }}" class="text-[#fffdf8]">Practices</a>
                 <a href="{{ route('custom-practices.index') }}" class="text-[#fffdf8]">Custom Practices</a>
                 <a href="{{ route('community-updates.index') }}" class="text-[#fffdf8]">Community Updates</a>
                 @auth

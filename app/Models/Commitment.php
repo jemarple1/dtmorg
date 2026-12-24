@@ -190,6 +190,23 @@ class Commitment extends Model
         return min($this->dailyTarget(), $this->remainingCount());
     }
 
+    public function hasRecordedProgressToday(): bool
+    {
+        return $this->todaysRecordedAmount() > 0;
+    }
+
+    public function todaysRecordedAmount(): int
+    {
+        $timezone = $this->timezone ?: 'UTC';
+
+        return (int) $this->progressEntries()
+            ->whereBetween('recorded_at', [
+                now($timezone)->startOfDay()->utc(),
+                now($timezone)->endOfDay()->utc(),
+            ])
+            ->sum('amount');
+    }
+
     public function isComplete(): bool
     {
         return $this->status === CommitmentStatus::Completed

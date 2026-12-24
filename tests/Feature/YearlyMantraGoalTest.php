@@ -36,9 +36,9 @@ class YearlyMantraGoalTest extends TestCase
             ->assertSee('1,080,000')
             ->assertSee('2,500')
             ->assertDontSee('9,000')
-            ->assertSee('Make a commitment')
-            ->assertSee('Dedicate the merit & read the prayer request list')
-            ->assertSee('Confirm you did so');
+            ->assertSee('Submit your commitment')
+            ->assertSee('Receive the prayer requests')
+            ->assertSee('Click Dedicate');
     }
 
     public function test_homepage_lists_each_mantra_yearly_goal(): void
@@ -47,7 +47,7 @@ class YearlyMantraGoalTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('This year’s mantra goals')
+            ->assertSee('Practices')
             ->assertSee('Green Tara mantra')
             ->assertSee('1,080,000');
     }

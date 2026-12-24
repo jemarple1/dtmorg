@@ -9,7 +9,7 @@ You made a commitment to accumulate **{{ number_format($commitment->target_count
 **Completion:** {{ $commitment->ends_on->format('F j, Y') }}  
 **Daily target:** approximately {{ number_format($commitment->dailyTarget()) }} recitations
 
-Each day until this commitment is over, we will email you the mantra, your intention, and prayer requests you can use as part of your practice. Every reminder includes a link to opt out.
+Each day until this commitment ends, we will email the prayer requests. Read them, recite, then click Dedicate to confirm today’s mantras. You may opt out from that email.
 
 Please use the private link below to confirm this email and record your practice.
 

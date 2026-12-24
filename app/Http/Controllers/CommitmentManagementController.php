@@ -41,13 +41,31 @@ class CommitmentManagementController extends Controller
         return view('commitments.manage.dashboard', $this->dashboardData($commitment, null));
     }
 
-    public function confirmSigned(Commitment $commitment): View
+    public function confirmSigned(Commitment $commitment, RecordCommitmentProgressAction $record): View
     {
         $this->confirmEmail($commitment);
         $commitment->loadMissing('mantra');
 
+        $confirmedAmount = $commitment->todaysRecordedAmount();
+
+        if (
+            $confirmedAmount === 0
+            && ! $commitment->isComplete()
+            && $commitment->status !== CommitmentStatus::Cancelled
+            && $commitment->suggestedDailyAmount() > 0
+        ) {
+            try {
+                $record->handle($commitment, $commitment->suggestedDailyAmount(), 'Daily dedication');
+                $commitment->refresh();
+                $confirmedAmount = $commitment->todaysRecordedAmount();
+            } catch (InvalidArgumentException) {
+                $confirmedAmount = 0;
+            }
+        }
+
         return view('commitments.manage.confirm', [
             'commitment' => $commitment,
+            'confirmedAmount' => $confirmedAmount,
             'suggestedAmount' => $commitment->suggestedDailyAmount(),
             'confirmStoreUrl' => $this->signedConfirmStoreUrl($commitment),
             'manageUrl' => URL::temporarySignedRoute(
@@ -77,7 +95,7 @@ class CommitmentManagementController extends Controller
                 now()->addDays(14),
                 ['commitment' => $commitment->uuid],
             ))
-            ->with('status', 'Your practice has been recorded.');
+            ->with('status', 'Today\'s mantras are confirmed. The merit is dedicated.');
     }
 
     public function progress(Request $request): View

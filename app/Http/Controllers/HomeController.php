@@ -32,7 +32,7 @@ class HomeController extends Controller
                 ->with('mantra')
                 ->withSum('dedications as dedicated_recitations', 'recitation_count')
                 ->latest('approved_at')
-                ->limit(3)
+                ->limit(10)
                 ->get(),
             'updates' => SocialPost::query()
                 ->published()

@@ -1,6 +1,6 @@
 <x-layout :title="$mantra->name" :description="$mantra->description">
     <article class="mx-auto max-w-4xl px-4 py-8">
-        <p><a href="{{ route('mantras.index') }}">All mantras</a></p>
+        <p><a href="{{ route('mantras.index') }}">All practices</a></p>
         <h1 class="mantra-heading mt-4">{{ $mantra->name }}</h1>
         @if ($mantra->transliteration)
             <p class="mantra-transliteration mt-3">{{ $mantra->transliteration }}</p>
@@ -49,9 +49,9 @@
 
         <x-commitment-practice-flow :mantra-name="$mantra->name" />
 
-        <h2 class="mt-10 text-3xl text-air">Make a commitment</h2>
+        <h2 class="mt-10 text-3xl text-air">Submit your commitment</h2>
         <hr class="page-rule">
-        <p>This commitment is for {{ $mantra->name }}. You may make it without an account. After you submit, we will email you a private link for recording your practice. If you sign in, the commitment also appears in your account.</p>
+        <p>Already practicing {{ $mantra->name }}? Submit that commitment here. No account is required. Each day we will email the prayer requests. Click Dedicate in that email to confirm today’s mantras.</p>
         @if ($prayerRequest)
             <p class="mt-3">You arrived from this prayer request: {{ $prayerRequest->title }}. The commitment itself is still offered toward all prayer requests. You may dedicate recitations toward this request as part of that wider offering.</p>
         @endif

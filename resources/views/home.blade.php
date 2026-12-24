@@ -1,63 +1,17 @@
-<x-layout title="Dedicate the Merit" description="A non-sectarian Vajrayana community for mantra accumulation and dedication of merit. Open to all.">
+<x-layout title="Dedicate the Merit" description="Prayer requests come first. Submit your practice, receive the requests by email each day, and dedicate the merit.">
     <div class="mx-auto max-w-4xl px-4 py-8">
         <h1 class="text-4xl text-space md:text-5xl">Dedicate the Merit</h1>
-        <p class="mt-2 font-display text-2xl text-fire">An offering of practice for the benefit of all beings.</p>
+        <p class="mt-2 font-display text-2xl text-fire">Prayer requests first. Then the practice you offer.</p>
         <hr class="page-rule">
-        <p class="max-w-3xl">
-            This community is non-sectarian and open to all within the Vajrayana tradition. Mantra practices are taken from the sutras primarily, but one can use whatever text one practices regularly.
-        </p>
-        <p class="mt-4">
-            Make a commitment to accumulate mantras, dedicate the merit of your practice, and join a community of people offering their prayers and aspirations for the well-being of others.
-        </p>
-        <p class="mt-4">
-            Choose a mantra and make your commitment on that page. The commitment is offered toward all prayer requests. A daily email then brings the prayer request list so you can dedicate the merit, and you confirm that you did so.
-        </p>
+        <p>Read the prayer requests. Submit the practice you are already doing. Each day we email those requests so you can dedicate the merit.</p>
         <p class="mt-5">
-            <a href="{{ route('mantras.index') }}" class="btn-primary">Choose a mantra</a>
-            <a href="{{ route('prayer-requests.create') }}" class="btn-secondary ml-2">Submit a Prayer Request</a>
+            <a href="{{ route('prayer-requests.index') }}" class="btn-primary">View prayer requests</a>
+            <a href="{{ route('prayer-requests.create') }}" class="btn-secondary ml-2">Submit a prayer request</a>
         </p>
 
-        <x-commitment-practice-flow />
-
-        <h2 class="mt-10 text-3xl text-space">This year’s mantra goals</h2>
+        <h2 class="mt-10 text-3xl text-fire">Prayer requests</h2>
         <hr class="page-rule">
-        <p>Each mantra has a shared community goal for the year. These figures are an offering, not a ranking.</p>
-        <ul class="plain-list mt-4">
-            @forelse ($mantras as $mantra)
-                @php($yearlyGoal = $yearlyGoals[$mantra->id])
-                <li>
-                    <a href="{{ route('mantras.show', $mantra) }}" class="font-display text-2xl">{{ $mantra->name }}</a>
-                    <div class="mt-2">
-                        <x-yearly-mantra-goal
-                            :accumulated="$yearlyGoal['accumulated']"
-                            :goal="$yearlyGoal['goal']"
-                            :year="$yearlyGoal['year']"
-                            :mantra-name="$mantra->name"
-                            compact
-                        />
-                    </div>
-                </li>
-            @empty
-                <li>Mantra goals will appear here when practices are published.</li>
-            @endforelse
-        </ul>
-
-        <h2 class="mt-10 text-3xl text-earth">Collective Accumulation</h2>
-
-        <hr class="page-rule">
-        <p>A record of practice offered by this community. These figures are not a ranking.</p>
-        <table class="stats-table mt-4 w-full border border-[#c4962c] bg-[#fffdf8] text-left">
-            <tbody>
-                <tr class="border-b border-[#c9bda8]"><th class="px-3 py-2 font-normal">Mantras accumulated</th><td class="px-3 py-2">{{ number_format($stats['mantras']) }}</td></tr>
-                <tr class="border-b border-[#c9bda8]"><th class="px-3 py-2 font-normal">Active commitments</th><td class="px-3 py-2">{{ number_format($stats['active']) }}</td></tr>
-                <tr class="border-b border-[#c9bda8]"><th class="px-3 py-2 font-normal">Prayer requests received</th><td class="px-3 py-2">{{ number_format($stats['prayers']) }}</td></tr>
-                <tr><th class="px-3 py-2 font-normal">Completed commitments</th><td class="px-3 py-2">{{ number_format($stats['completed']) }}</td></tr>
-            </tbody>
-        </table>
-
-        <h2 class="mt-10 text-3xl text-fire">Prayer Requests</h2>
-        <hr class="page-rule">
-        <p>A prayer request can be many things: a loved one who is sick or dying, one’s own development, a project, or another sincere intention. <a href="{{ route('prayer-requests.index') }}">View all prayer requests</a></p>
+        <p>A request may be for a loved one, your own path, a project, or another sincere intention. <a href="{{ route('prayer-requests.index') }}">See all prayer requests</a></p>
         <ul class="plain-list mt-4">
             @forelse ($prayerRequests as $prayerRequest)
                 <li>
@@ -82,9 +36,53 @@
             @endforelse
         </ul>
 
+        <h2 class="mt-10 text-3xl text-space">Offer your practice</h2>
+        <hr class="page-rule">
+        <p>Already practicing? Submit that commitment here. We will email the prayer requests every day. Open the email, read the requests, recite, then click <strong>Dedicate</strong> to confirm today’s mantras.</p>
+        <p class="mt-4">
+            <a href="{{ route('mantras.index') }}" class="btn-primary">Submit a commitment</a>
+        </p>
+
+        <x-commitment-practice-flow />
+
+        <h2 class="mt-10 text-3xl text-space">Practices</h2>
+        <hr class="page-rule">
+        <p>These are the dharma practices people commit to and dedicate. Each has a shared yearly goal. The figures are an offering, not a ranking.</p>
+        <ul class="plain-list mt-4">
+            @forelse ($mantras as $mantra)
+                @php($yearlyGoal = $yearlyGoals[$mantra->id])
+                <li>
+                    <a href="{{ route('mantras.show', $mantra) }}" class="font-display text-2xl">{{ $mantra->name }}</a>
+                    <div class="mt-2">
+                        <x-yearly-mantra-goal
+                            :accumulated="$yearlyGoal['accumulated']"
+                            :goal="$yearlyGoal['goal']"
+                            :year="$yearlyGoal['year']"
+                            :mantra-name="$mantra->name"
+                            compact
+                        />
+                    </div>
+                </li>
+            @empty
+                <li>Practices will appear here when they are published.</li>
+            @endforelse
+        </ul>
+
+        <h2 class="mt-10 text-3xl text-earth">Community totals</h2>
+        <hr class="page-rule">
+        <p>A record of practice offered by this community. These figures are not a ranking.</p>
+        <table class="stats-table mt-4 w-full border border-[#c4962c] bg-[#fffdf8] text-left">
+            <tbody>
+                <tr class="border-b border-[#c9bda8]"><th class="px-3 py-2 font-normal">Mantras accumulated</th><td class="px-3 py-2">{{ number_format($stats['mantras']) }}</td></tr>
+                <tr class="border-b border-[#c9bda8]"><th class="px-3 py-2 font-normal">Active commitments</th><td class="px-3 py-2">{{ number_format($stats['active']) }}</td></tr>
+                <tr class="border-b border-[#c9bda8]"><th class="px-3 py-2 font-normal">Prayer requests received</th><td class="px-3 py-2">{{ number_format($stats['prayers']) }}</td></tr>
+                <tr><th class="px-3 py-2 font-normal">Completed commitments</th><td class="px-3 py-2">{{ number_format($stats['completed']) }}</td></tr>
+            </tbody>
+        </table>
+
         <h2 class="mt-10 text-3xl text-air">Custom practices</h2>
         <hr class="page-rule">
-        <p>Members may share a custom commitment practice. Anyone may heart a practice without signing in. <a href="{{ route('custom-practices.index') }}">View custom practices</a></p>
+        <p>Members may share a custom practice. Anyone may heart it without signing in. <a href="{{ route('custom-practices.index') }}">View custom practices</a></p>
         <ul class="plain-list mt-4">
             @forelse ($customPractices as $practice)
                 <li>
@@ -97,7 +95,7 @@
             @endforelse
         </ul>
 
-        <h2 class="mt-10 text-3xl text-air">Community Updates</h2>
+        <h2 class="mt-10 text-3xl text-air">Community updates</h2>
         <hr class="page-rule">
         <p><a href="{{ route('community-updates.index') }}">All community updates</a></p>
         <ul class="plain-list mt-4">
@@ -117,6 +115,7 @@
         <blockquote class="font-display text-2xl leading-relaxed text-space">
             {{ $dedicationStatement }}
         </blockquote>
+        <p class="mt-6 text-sm text-muted">This community is non-sectarian and open to all within the Vajrayana tradition. Practices come from the sutras first. You may use the text you already practice.</p>
     </div>
 
     <script type="application/ld+json">
@@ -125,7 +124,7 @@
             '@type' => 'WebSite',
             'name' => 'Dedicate the Merit',
             'url' => url('/'),
-            'description' => 'A non-sectarian Vajrayana community for mantra accumulation and dedication of merit.',
+            'description' => 'Prayer requests come first. Submit your practice, receive the requests by email each day, and dedicate the merit.',
         ], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
     </script>
 </x-layout>

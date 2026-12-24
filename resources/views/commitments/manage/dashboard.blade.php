@@ -48,11 +48,11 @@
         @elseif ($confirmStoreUrl && ! $commitment->isComplete() && $commitment->status !== \App\CommitmentStatus::Cancelled)
             <form method="POST" action="{{ $confirmStoreUrl }}" class="surface mt-8 grid gap-4 px-4 py-5">
                 @csrf
-                <h2 class="text-2xl text-space">Confirm today's amount</h2>
-                <p class="text-sm text-muted">The suggested amount is {{ number_format($suggestedAmount) }}. You may confirm that number or enter a different amount.</p>
+                <h2 class="text-2xl text-space">Dedicate today’s mantras</h2>
+                <p class="text-sm text-muted">The suggested amount is {{ number_format($suggestedAmount) }}. You may keep that number or enter a different amount.</p>
                 <input class="field" type="number" min="1" name="amount" value="{{ old('amount', $suggestedAmount) }}" required>
                 @error('amount') <p class="text-sm text-fire">{{ $message }}</p> @enderror
-                <button class="btn-primary" type="submit">Confirm this amount</button>
+                <button class="btn-primary" type="submit">Dedicate</button>
             </form>
         @endif
 

@@ -88,13 +88,13 @@
             <li>The mantra and your intention</li>
             <li>Prayer requests for {{ $mantra->name }} during this commitment</li>
             <li>Every prayer request submitted that day</li>
-            <li>A place to confirm how many mantras you recited</li>
+            <li>A Dedicate button that confirms today’s mantras</li>
         </ol>
         <p class="mt-3 text-sm">This commitment is offered toward all prayer requests. You may opt out from the email at any time.</p>
         <input type="hidden" name="receive_prayer_requests" value="1">
     </div>
 
     <p>
-        <button class="btn-primary" type="submit">Make this commitment</button>
+        <button class="btn-primary" type="submit">Submit this commitment</button>
     </p>
 </form>

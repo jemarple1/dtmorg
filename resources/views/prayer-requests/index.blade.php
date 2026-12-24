@@ -2,7 +2,7 @@
     <div class="mx-auto max-w-4xl px-4 py-8">
         <h1 class="text-4xl text-space">Prayer Requests</h1>
         <hr class="page-rule">
-        <p>A prayer request can be many things: a loved one who is sick or dying, one’s own development, a project, or another sincere intention. These requests have been reviewed before appearing here. Dedication counts reflect user-reported practice.</p>
+        <p>These requests come first. Read them, dedicate your practice, and submit a request of your own. A request may be for a loved one, your own path, a project, or another sincere intention.</p>
         <p class="mt-3"><a href="{{ route('prayer-requests.create') }}" class="btn-primary">Submit a Prayer Request</a></p>
         <ul class="plain-list mt-6">
             @forelse ($prayerRequests as $prayerRequest)

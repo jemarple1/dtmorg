@@ -16,10 +16,10 @@
 May this practice benefit all beings.
 @endif
 
-This commitment is offered toward all prayer requests.
+Read the prayer requests. Recite. Then click **Dedicate** to confirm today’s mantras.
 
 @if ($mantraPeriodPrayerRequests->isNotEmpty())
-## Prayer requests for this mantra
+## Prayer requests for this practice
 @foreach ($mantraPeriodPrayerRequests as $prayerRequest)
 **[{{ $prayerRequest->title }}]({{ route('prayer-requests.show', $prayerRequest) }})**
 
@@ -42,19 +42,17 @@ This commitment is offered toward all prayer requests.
 @endforeach
 @endif
 
-You may dedicate some or all of today's recitations toward these requests.
-
 @if ($suggestedAmount > 0)
-Please confirm how many mantras you recited. The suggested amount is **{{ number_format($suggestedAmount) }}**. You may confirm that number or enter a different amount.
+Click Dedicate to confirm **{{ number_format($suggestedAmount) }}** recitations for today.
 
 <x-mail::button :url="$confirmUrl">
-Confirm today's amount
+Dedicate
 </x-mail::button>
 @endif
 
 [Open your practice page]({{ $manageUrl }})
 
-Daily reminders continue until this commitment is over.
+This email continues each day until the commitment ends.
 
 [Opt out of these emails]({{ $unsubscribeUrl }})
 

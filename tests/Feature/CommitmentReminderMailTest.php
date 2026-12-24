@@ -40,11 +40,10 @@ class CommitmentReminderMailTest extends TestCase
         $mail->assertSeeInHtml('Avalokiteshvara mantra');
         $mail->assertSeeInHtml('Om mani padme hum');
         $mail->assertSeeInHtml('For my mother and all beings');
-        $mail->assertSeeInHtml('This commitment is offered toward all prayer requests.');
+        $mail->assertSeeInHtml('Click Dedicate to confirm');
         $mail->assertSeeInHtml('Prayers for a sick child');
         $mail->assertSeeInHtml('Peace for a grieving family');
-        $mail->assertSeeInHtml('Confirm today');
-        $mail->assertSeeInHtml('suggested amount');
+        $mail->assertSeeInHtml('Dedicate');
         $mail->assertSeeInHtml('Opt out of these emails');
     }
 

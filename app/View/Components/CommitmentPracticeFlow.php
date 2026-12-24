@@ -18,10 +18,10 @@ class CommitmentPracticeFlow extends Component
     public function chooseLine(): string
     {
         if ($this->mantraName) {
-            return 'Choose '.$this->mantraName.' and a period of time. Your recitations during that period are the practice you offer.';
+            return 'Submit your current commitment to '.$this->mantraName.', or start a new one.';
         }
 
-        return 'Choose a mantra and a period of time. Your recitations during that period are the practice you offer.';
+        return 'Submit the practice you are already doing, or choose a mantra to begin.';
     }
 
     public function render(): View|Closure|string

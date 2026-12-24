@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 class ConfirmDailyPracticeTest extends TestCase
 {
-    public function test_signed_confirm_page_shows_the_suggested_amount_without_recording_progress(): void
+    public function test_dedicate_link_confirms_todays_suggested_mantras(): void
     {
         $commitment = Commitment::factory()->create([
             'target_count' => 3000,
@@ -25,11 +25,36 @@ class ConfirmDailyPracticeTest extends TestCase
 
         $this->get($url)
             ->assertOk()
-            ->assertSee('Confirm today\'s practice')
-            ->assertSee('The suggested amount is 100')
-            ->assertSee('value="100"', false);
+            ->assertSee('Today’s mantras are confirmed.')
+            ->assertSee('100 recitations have been recorded for today');
 
-        $this->assertSame(0, $commitment->fresh()->accumulated_count);
+        $this->assertSame(100, $commitment->fresh()->accumulated_count);
+        $this->assertDatabaseHas('commitment_progress', [
+            'commitment_id' => $commitment->id,
+            'amount' => 100,
+        ]);
+    }
+
+    public function test_dedicate_link_does_not_record_the_same_day_twice(): void
+    {
+        $commitment = Commitment::factory()->create([
+            'target_count' => 3000,
+            'accumulated_count' => 0,
+            'starts_on' => now()->toDateString(),
+            'ends_on' => now()->addDays(29)->toDateString(),
+        ]);
+
+        $url = URL::temporarySignedRoute(
+            'commitments.confirm.signed',
+            now()->addDay(),
+            ['commitment' => $commitment->uuid],
+        );
+
+        $this->get($url)->assertOk();
+        $this->get($url)->assertOk();
+
+        $this->assertSame(100, $commitment->fresh()->accumulated_count);
+        $this->assertSame(1, $commitment->progressEntries()->count());
     }
 
     public function test_practitioner_can_confirm_a_different_amount_from_the_daily_email(): void
@@ -45,11 +70,7 @@ class ConfirmDailyPracticeTest extends TestCase
             ['commitment' => $commitment->uuid],
         );
 
-        $this->from(URL::temporarySignedRoute(
-            'commitments.confirm.signed',
-            now()->addDay(),
-            ['commitment' => $commitment->uuid],
-        ))->post($url, [
+        $this->post($url, [
             'amount' => 250,
         ])->assertRedirect();
 
@@ -78,11 +99,7 @@ class ConfirmDailyPracticeTest extends TestCase
             ['commitment' => $commitment->uuid],
         );
 
-        $this->from(URL::temporarySignedRoute(
-            'commitments.confirm.signed',
-            now()->addDay(),
-            ['commitment' => $commitment->uuid],
-        ))->post($url, [])
+        $this->from(route('home'))->post($url, [])
             ->assertRedirect()
             ->assertSessionHasErrors(['amount' => 'Please confirm how many mantras you recited.']);
 
