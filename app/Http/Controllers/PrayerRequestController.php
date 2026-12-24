@@ -27,7 +27,7 @@ class PrayerRequestController extends Controller
     public function create(): View
     {
         return view('prayer-requests.create', [
-            'mantras' => Mantra::query()->active()->ordered()->get(),
+            'mantras' => Mantra::commitmentOptions(),
             'intentions' => PrayerIntention::cases(),
         ]);
     }
@@ -76,7 +76,7 @@ class PrayerRequestController extends Controller
 
         return view('prayer-requests.show', [
             'prayerRequest' => $prayerRequest,
-            'mantras' => Mantra::query()->active()->ordered()->get(),
+            'mantras' => Mantra::commitmentOptions(),
         ]);
     }
 }

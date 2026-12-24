@@ -20,6 +20,7 @@ class StoreCustomPracticeRequest extends FormRequest
             'title' => ['required', 'string', 'max:180'],
             'description' => ['required', 'string', 'max:4000'],
             'practice_text' => ['nullable', 'string', 'max:4000'],
+            'requires_transmission' => ['sometimes', 'boolean'],
         ];
     }
 }

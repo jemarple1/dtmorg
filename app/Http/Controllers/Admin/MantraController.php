@@ -36,6 +36,7 @@ class MantraController extends Controller
         $data['slug'] = $data['slug'] ?: Str::slug($data['name']);
         $data['is_active'] = $request->boolean('is_active', true);
         $data['is_custom_option'] = $request->boolean('is_custom_option');
+        $data['is_website_supplied'] = true;
         $data['sort_order'] = $data['sort_order'] ?? 0;
 
         if ($request->hasFile('image')) {

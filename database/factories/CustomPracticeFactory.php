@@ -26,7 +26,15 @@ class CustomPracticeFactory extends Factory
             'slug' => Str::slug($title).'-'.fake()->unique()->numerify('###'),
             'description' => fake()->paragraph(),
             'practice_text' => fake()->sentence(),
+            'requires_transmission' => false,
             'is_active' => true,
         ];
+    }
+
+    public function requiresTransmission(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'requires_transmission' => true,
+        ]);
     }
 }

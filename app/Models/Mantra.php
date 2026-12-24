@@ -9,7 +9,9 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 #[Fillable([
@@ -25,6 +27,8 @@ use Illuminate\Support\Str;
     'section',
     'image_path',
     'is_custom_option',
+    'is_website_supplied',
+    'custom_practice_id',
     'is_active',
     'sort_order',
 ])]
@@ -48,6 +52,7 @@ class Mantra extends Model
     {
         return [
             'is_custom_option' => 'boolean',
+            'is_website_supplied' => 'boolean',
             'is_active' => 'boolean',
             'sort_order' => 'integer',
             'section' => MantraSection::class,
@@ -57,6 +62,14 @@ class Mantra extends Model
     public function getRouteKeyName(): string
     {
         return 'slug';
+    }
+
+    /**
+     * @return BelongsTo<CustomPractice, $this>
+     */
+    public function customPractice(): BelongsTo
+    {
+        return $this->belongsTo(CustomPractice::class);
     }
 
     /**
@@ -95,9 +108,42 @@ class Mantra extends Model
         return $query->orderBy('sort_order')->orderBy('name');
     }
 
+    #[Scope]
+    protected function websiteSupplied(Builder $query): Builder
+    {
+        return $query->where('is_website_supplied', true);
+    }
+
+    #[Scope]
+    protected function userGenerated(Builder $query): Builder
+    {
+        return $query->where('is_website_supplied', false)->whereNotNull('custom_practice_id');
+    }
+
     public function requiresTransmissionNote(): bool
     {
         return $this->section === MantraSection::Transmission;
+    }
+
+    /**
+     * Website practices first, then user-generated practices ordered by likes.
+     *
+     * @return Collection<int, Mantra>
+     */
+    public static function commitmentOptions(): Collection
+    {
+        $websiteMantras = static::query()->active()->websiteSupplied()->ordered()->get();
+
+        $userMantras = CustomPractice::query()
+            ->active()
+            ->with('mantra')
+            ->orderedByLikes()
+            ->get()
+            ->pluck('mantra')
+            ->filter()
+            ->values();
+
+        return $websiteMantras->concat($userMantras);
     }
 
     public function youtubeVideoId(): ?string

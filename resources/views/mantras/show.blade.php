@@ -2,6 +2,11 @@
     <article class="mx-auto max-w-4xl px-4 py-8">
         <p><a href="{{ route('mantras.index') }}">All practices</a></p>
         <h1 class="mantra-heading mt-4">{{ $mantra->name }}</h1>
+        @if ($mantra->is_website_supplied)
+            <p class="mt-2 text-sm text-muted">Supplied by this website</p>
+        @elseif ($mantra->custom_practice_id)
+            <p class="mt-2 text-sm text-muted">User-generated practice</p>
+        @endif
         @if ($mantra->transliteration)
             <p class="mantra-transliteration mt-3">{{ $mantra->transliteration }}</p>
         @endif

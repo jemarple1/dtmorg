@@ -16,7 +16,12 @@ class HomeController extends Controller
 {
     public function __invoke(SettingStore $settings, YearlyMantraAccumulation $yearlyAccumulation): View
     {
-        $mantras = Mantra::query()->active()->ordered()->get();
+        $mantras = Mantra::query()->active()->websiteSupplied()->ordered()->get();
+        $userPractices = CustomPractice::query()
+            ->active()
+            ->with('mantra')
+            ->orderedByLikes()
+            ->get();
 
         return view('home', [
             'stats' => [
@@ -26,6 +31,8 @@ class HomeController extends Controller
                 'completed' => Commitment::query()->where('status', CommitmentStatus::Completed)->count(),
             ],
             'mantras' => $mantras,
+            'openUserPractices' => $userPractices->where('requires_transmission', false)->values(),
+            'transmissionUserPractices' => $userPractices->where('requires_transmission', true)->values(),
             'yearlyGoals' => $yearlyAccumulation->forMantras($mantras),
             'prayerRequests' => PrayerRequest::query()
                 ->publiclyVisible()
@@ -37,13 +44,6 @@ class HomeController extends Controller
             'updates' => SocialPost::query()
                 ->published()
                 ->latest('published_at')
-                ->limit(3)
-                ->get(),
-            'customPractices' => CustomPractice::query()
-                ->active()
-                ->with('user')
-                ->withCount('likes')
-                ->latest()
                 ->limit(3)
                 ->get(),
             'dedicationStatement' => $settings->get(

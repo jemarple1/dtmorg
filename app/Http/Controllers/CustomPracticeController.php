@@ -3,10 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreCustomPracticeRequest;
+use App\MantraSection;
 use App\Models\CustomPractice;
 use App\Models\CustomPracticeLike;
+use App\Models\Mantra;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -18,22 +21,22 @@ class CustomPracticeController extends Controller
 
         $practices = CustomPractice::query()
             ->active()
-            ->with('user')
-            ->withCount('likes')
-            ->latest()
-            ->paginate(12);
+            ->with(['user', 'mantra'])
+            ->orderedByLikes()
+            ->get();
 
         $likedIds = CustomPracticeLike::query()
             ->where('liker_key', $likerKey)
             ->whereIn('custom_practice_id', $practices->pluck('id'))
             ->pluck('custom_practice_id');
 
-        $practices->getCollection()->each(function (CustomPractice $practice) use ($likedIds): void {
+        $practices->each(function (CustomPractice $practice) use ($likedIds): void {
             $practice->setAttribute('liked_by_visitor', $likedIds->contains($practice->id));
         });
 
         return view('custom-practices.index', [
-            'practices' => $practices,
+            'openPractices' => $practices->where('requires_transmission', false)->values(),
+            'transmissionPractices' => $practices->where('requires_transmission', true)->values(),
         ]);
     }
 
@@ -55,14 +58,46 @@ class CustomPracticeController extends Controller
             $suffix++;
         }
 
-        $practice = CustomPractice::query()->create([
-            'user_id' => $request->user()->id,
-            'title' => $request->string('title')->toString(),
-            'slug' => $slug,
-            'description' => $request->string('description')->toString(),
-            'practice_text' => $request->input('practice_text'),
-            'is_active' => true,
-        ]);
+        $requiresTransmission = $request->boolean('requires_transmission');
+
+        $practice = DB::transaction(function () use ($request, $slug, $requiresTransmission): CustomPractice {
+            $practice = CustomPractice::query()->create([
+                'user_id' => $request->user()->id,
+                'title' => $request->string('title')->toString(),
+                'slug' => $slug,
+                'description' => $request->string('description')->toString(),
+                'practice_text' => $request->validated('practice_text'),
+                'requires_transmission' => $requiresTransmission,
+                'is_active' => true,
+            ]);
+
+            $mantraSlugBase = 'practice-'.$practice->slug;
+            $mantraSlug = $mantraSlugBase;
+            $mantraSuffix = 1;
+
+            while (Mantra::query()->where('slug', $mantraSlug)->exists()) {
+                $mantraSlug = $mantraSlugBase.'-'.$mantraSuffix;
+                $mantraSuffix++;
+            }
+
+            Mantra::query()->create([
+                'name' => $practice->title,
+                'slug' => $mantraSlug,
+                'transliteration' => $practice->practice_text,
+                'description' => $practice->description,
+                'tradition_notes' => $requiresTransmission
+                    ? 'This user-generated practice may require transmission from a qualified teacher.'
+                    : 'This user-generated practice was shared by a member of the community.',
+                'section' => $requiresTransmission ? MantraSection::Transmission : MantraSection::Open,
+                'is_custom_option' => false,
+                'is_website_supplied' => false,
+                'custom_practice_id' => $practice->id,
+                'is_active' => true,
+                'sort_order' => 50,
+            ]);
+
+            return $practice;
+        });
 
         return redirect()
             ->route('custom-practices.show', $practice)
@@ -73,7 +108,7 @@ class CustomPracticeController extends Controller
     {
         abort_unless($customPractice->is_active || $request->user()?->id === $customPractice->user_id, 404);
 
-        $customPractice->load('user')->loadCount('likes');
+        $customPractice->load(['user', 'mantra'])->loadCount('likes');
         $customPractice->setAttribute(
             'liked_by_visitor',
             $customPractice->likes()->where('liker_key', $this->likerKey($request))->exists(),

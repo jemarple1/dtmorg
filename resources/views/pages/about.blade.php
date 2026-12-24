@@ -8,7 +8,7 @@
         <p class="mt-4">Already practicing? Submit that commitment on the practice page. No account is required. Each day we email the prayer requests. Click Dedicate in that email to confirm today’s mantras.</p>
         <p class="mt-4">A prayer request can be many things: a loved one who is sick or dying, one’s own development, a project, or another sincere intention.</p>
         <p class="mt-4">Each mantra also has a shared community goal for the year. The current goal is set by the administrators and shown on the mantra pages.</p>
-        <p class="mt-4">Signed-in members may share custom commitment practices. Anyone may heart those practices without signing in.</p>
+        <p class="mt-4">Some practices are supplied by this website. Members may also share practices. Those user-generated practices are ordered by likes and grouped by whether they may require transmission. Anyone may heart them without signing in.</p>
         <p class="mt-8 font-display text-2xl text-fire">Accumulate virtue. Dedicate the merit. Benefit all beings.</p>
     </article>
 </x-layout>

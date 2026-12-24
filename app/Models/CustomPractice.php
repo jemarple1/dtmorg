@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
 #[Fillable([
@@ -19,6 +20,7 @@ use Illuminate\Support\Str;
     'slug',
     'description',
     'practice_text',
+    'requires_transmission',
     'is_active',
 ])]
 class CustomPractice extends Model
@@ -40,6 +42,7 @@ class CustomPractice extends Model
     protected function casts(): array
     {
         return [
+            'requires_transmission' => 'boolean',
             'is_active' => 'boolean',
         ];
     }
@@ -63,6 +66,20 @@ class CustomPractice extends Model
     public function likes(): HasMany
     {
         return $this->hasMany(CustomPracticeLike::class);
+    }
+
+    /**
+     * @return HasOne<Mantra, $this>
+     */
+    public function mantra(): HasOne
+    {
+        return $this->hasOne(Mantra::class);
+    }
+
+    #[Scope]
+    protected function orderedByLikes(Builder $query): Builder
+    {
+        return $query->withCount('likes')->orderByDesc('likes_count')->orderBy('title');
     }
 
     #[Scope]

@@ -20,6 +20,14 @@ class HomePageTest extends TestCase
             ->assertSee('Peace for a family');
     }
 
+    public function test_homepage_keeps_the_submit_prayer_request_button_without_the_view_button(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Submit a prayer request')
+            ->assertDontSee('View prayer requests');
+    }
+
     public function test_homepage_lists_prayer_requests_before_practices(): void
     {
         PrayerRequest::factory()->approved()->create(['title' => 'Peace for a family']);

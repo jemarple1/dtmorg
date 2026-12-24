@@ -299,7 +299,7 @@ class CommitmentManagementController extends Controller
                 ->orderedForChosenMantra($commitment->mantra_id)
                 ->limit(8)
                 ->get(),
-            'mantras' => Mantra::query()->active()->ordered()->get(),
+            'mantras' => Mantra::commitmentOptions(),
         ];
     }
 

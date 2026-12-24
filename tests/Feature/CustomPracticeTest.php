@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\MantraSection;
 use App\Models\CustomPractice;
 use App\Models\User;
 use Tests\TestCase;
@@ -28,7 +29,40 @@ class CustomPracticeTest extends TestCase
         $this->assertDatabaseHas('custom_practices', [
             'user_id' => $member->id,
             'title' => 'Morning refuge and bodhicitta',
+            'requires_transmission' => false,
         ]);
+        $this->assertDatabaseHas('mantras', [
+            'name' => 'Morning refuge and bodhicitta',
+            'is_website_supplied' => false,
+            'section' => MantraSection::Open->value,
+        ]);
+    }
+
+    public function test_member_can_mark_a_shared_practice_as_requiring_transmission(): void
+    {
+        $member = User::factory()->create();
+
+        $this->actingAs($member)
+            ->post(route('custom-practices.store'), [
+                'title' => 'Lineage protector practice',
+                'description' => 'A daily protector recitation.',
+                'requires_transmission' => '1',
+            ])
+            ->assertRedirect();
+
+        $practice = CustomPractice::query()->where('title', 'Lineage protector practice')->firstOrFail();
+
+        $this->assertTrue($practice->requires_transmission);
+        $this->assertDatabaseHas('mantras', [
+            'custom_practice_id' => $practice->id,
+            'section' => MantraSection::Transmission->value,
+            'is_website_supplied' => false,
+        ]);
+
+        $this->get(route('custom-practices.index'))
+            ->assertOk()
+            ->assertSee('May require transmission')
+            ->assertSee('Lineage protector practice');
     }
 
     public function test_guest_can_heart_a_custom_practice_without_signing_in(): void

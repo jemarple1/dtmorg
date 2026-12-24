@@ -28,6 +28,7 @@ class MantraFactory extends Factory
             'tradition_notes' => fake()->sentence(),
             'section' => MantraSection::Open,
             'is_custom_option' => false,
+            'is_website_supplied' => true,
             'is_active' => true,
             'sort_order' => fake()->numberBetween(1, 50),
         ];

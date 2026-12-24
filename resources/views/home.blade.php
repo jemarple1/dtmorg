@@ -5,8 +5,7 @@
         <hr class="page-rule">
         <p>Read the prayer requests. Submit the practice you are already doing. Each day we email those requests so you can dedicate the merit.</p>
         <p class="mt-5">
-            <a href="{{ route('prayer-requests.index') }}" class="btn-primary">View prayer requests</a>
-            <a href="{{ route('prayer-requests.create') }}" class="btn-secondary ml-2">Submit a prayer request</a>
+            <a href="{{ route('prayer-requests.create') }}" class="btn-secondary">Submit a prayer request</a>
         </p>
 
         <h2 class="mt-10 text-3xl text-fire">Prayer requests</h2>
@@ -47,12 +46,14 @@
 
         <h2 class="mt-10 text-3xl text-space">Practices</h2>
         <hr class="page-rule">
-        <p>These are the dharma practices people commit to and dedicate. Each has a shared yearly goal. The figures are an offering, not a ranking.</p>
+        <p>These are the dharma practices people commit to and dedicate. Website practices are supplied here. Other options are shared by members and ordered by likes.</p>
+        <p class="mt-3 text-sm text-muted">Supplied by this website</p>
         <ul class="plain-list mt-4">
             @forelse ($mantras as $mantra)
                 @php($yearlyGoal = $yearlyGoals[$mantra->id])
                 <li>
                     <a href="{{ route('mantras.show', $mantra) }}" class="font-display text-2xl">{{ $mantra->name }}</a>
+                    <p class="text-sm text-muted">Supplied by this website</p>
                     <div class="mt-2">
                         <x-yearly-mantra-goal
                             :accumulated="$yearlyGoal['accumulated']"
@@ -80,18 +81,31 @@
             </tbody>
         </table>
 
-        <h2 class="mt-10 text-3xl text-air">Custom practices</h2>
+        <h2 class="mt-10 text-3xl text-air">User-generated practices</h2>
         <hr class="page-rule">
-        <p>Members may share a custom practice. Anyone may heart it without signing in. <a href="{{ route('custom-practices.index') }}">View custom practices</a></p>
+        <p>Members share these practices. They are ordered by likes. <a href="{{ route('custom-practices.index') }}">View all user-generated practices</a></p>
+        <h3 class="mt-6 text-2xl text-space">Open to all</h3>
         <ul class="plain-list mt-4">
-            @forelse ($customPractices as $practice)
+            @forelse ($openUserPractices as $practice)
                 <li>
-                    <a href="{{ route('custom-practices.show', $practice) }}" class="font-display text-2xl">{{ $practice->title }}</a>
+                    <a href="{{ $practice->mantra ? route('mantras.show', $practice->mantra) : route('custom-practices.show', $practice) }}" class="font-display text-2xl">{{ $practice->title }}</a>
                     <p>{{ \Illuminate\Support\Str::limit($practice->description, 180) }}</p>
                     <p class="text-sm text-muted">{{ $practice->likes_count }} {{ \Illuminate\Support\Str::plural('heart', $practice->likes_count) }}</p>
                 </li>
             @empty
-                <li>Custom practices will appear here when members share them.</li>
+                <li>No open user-generated practices have been shared yet.</li>
+            @endforelse
+        </ul>
+        <h3 class="mt-6 text-2xl text-space">May require transmission</h3>
+        <ul class="plain-list mt-4">
+            @forelse ($transmissionUserPractices as $practice)
+                <li>
+                    <a href="{{ $practice->mantra ? route('mantras.show', $practice->mantra) : route('custom-practices.show', $practice) }}" class="font-display text-2xl">{{ $practice->title }}</a>
+                    <p>{{ \Illuminate\Support\Str::limit($practice->description, 180) }}</p>
+                    <p class="text-sm text-muted">{{ $practice->likes_count }} {{ \Illuminate\Support\Str::plural('heart', $practice->likes_count) }} · May require transmission</p>
+                </li>
+            @empty
+                <li>No transmission practices have been shared yet.</li>
             @endforelse
         </ul>
 

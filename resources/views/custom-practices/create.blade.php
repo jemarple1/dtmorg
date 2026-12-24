@@ -20,6 +20,10 @@
                 <textarea class="field" id="practice_text" name="practice_text" rows="4">{{ old('practice_text') }}</textarea>
                 @error('practice_text') <p class="mt-1 text-sm text-fire">{{ $message }}</p> @enderror
             </div>
+            <label class="flex items-center gap-2 text-sm">
+                <input type="checkbox" name="requires_transmission" value="1" @checked(old('requires_transmission'))>
+                This practice may require transmission
+            </label>
             <button class="btn-primary" type="submit">Share this practice</button>
         </form>
     </div>

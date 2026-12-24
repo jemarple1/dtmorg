@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\MantraSection;
+use App\Models\CustomPractice;
 use App\Models\Mantra;
 use App\Models\PrayerRequest;
 use App\Services\YearlyMantraAccumulation;
@@ -13,19 +14,30 @@ class MantraController extends Controller
 {
     public function index(YearlyMantraAccumulation $yearlyAccumulation): View
     {
-        $mantras = Mantra::query()->active()->ordered()->get();
+        $websiteMantras = Mantra::query()->active()->websiteSupplied()->ordered()->get();
+        $userPractices = CustomPractice::query()
+            ->active()
+            ->with('mantra')
+            ->orderedByLikes()
+            ->get();
+
+        $yearlyMantras = $websiteMantras->concat(
+            $userPractices->pluck('mantra')->filter(),
+        );
 
         return view('mantras.index', [
             'sections' => collect(MantraSection::cases())->mapWithKeys(
                 fn (MantraSection $section) => [
-                    $section->value => $mantras
+                    $section->value => $websiteMantras
                         ->where('section', $section)
                         ->where('is_custom_option', false)
                         ->values(),
                 ],
             ),
-            'customMantra' => $mantras->firstWhere('is_custom_option', true),
-            'yearlyGoals' => $yearlyAccumulation->forMantras($mantras),
+            'customMantra' => $websiteMantras->firstWhere('is_custom_option', true),
+            'openUserPractices' => $userPractices->where('requires_transmission', false)->values(),
+            'transmissionUserPractices' => $userPractices->where('requires_transmission', true)->values(),
+            'yearlyGoals' => $yearlyAccumulation->forMantras($yearlyMantras),
         ]);
     }
 
@@ -41,6 +53,8 @@ class MantraController extends Controller
                 ->where('slug', $request->string('prayer'))
                 ->first();
         }
+
+        $mantra->loadMissing('customPractice');
 
         return view('mantras.show', [
             'mantra' => $mantra,

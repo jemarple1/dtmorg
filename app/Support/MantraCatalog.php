@@ -7,7 +7,7 @@ use App\MantraSection;
 class MantraCatalog
 {
     /**
-     * Canonical practices loaded on migrate so a fresh production database has a library to use.
+     * Canonical practices supplied by the website.
      *
      * @return list<array{
      *     name: string,
@@ -27,36 +27,15 @@ class MantraCatalog
     {
         return [
             [
-                'name' => 'Uṣṇīṣavijayā Dhāraṇī',
-                'slug' => 'usnisavijaya-dharani',
-                'transliteration' => null,
-                'description' => 'Tsugtor Namgyalma. A sutric dhāraṇī for purification and longevity: it is recited to cleanse negative karma, prevent rebirth in lower realms, and extend lifespan.',
-                'tradition_notes' => 'Found in both East Asian liturgies and the Tibetan Kangyur. Simple sutra recitation is open to all. You may use the text you practice regularly.',
-                'source_sutra' => 'Uṣṇīṣavijayā Dhāraṇī Sūtra',
-                'reference_url' => 'https://en.wikipedia.org/wiki/U%E1%B9%A3%E1%B9%87%C4%AB%E1%B9%A3a_Vijaya_Dh%C4%81ra%E1%B9%87%C4%AB',
+                'name' => 'Sūtra of Boundless Life',
+                'slug' => 'sutra-boundless-life',
+                'transliteration' => 'oṃ namo bhagavate aparimitāyur-jñāna-suviniścita-tejo-rājāya tathāgatāya arhate samyak saṃbuddhāya | tadyathā | oṃ puṇye puṇye mahā-puṇye \'parimita-puṇye \'parimita-puṇya-jñāna-saṃbhāropacite | oṃ sarva-saṃskāra-pariśuddhe dharmate gagana-samudgate svabhāva-viśuddhe mahā-naya-parivāre svāhā',
+                'description' => 'The mantra of the Sūtra of Boundless Life and Wisdom, taught for long life, merit, and wisdom.',
+                'tradition_notes' => 'This mantra is drawn from the sutra and is open to all. You may use the text you practice regularly.',
+                'source_sutra' => 'Ārya-aparimitāyurjñāna-nāma-mahāyāna-sūtra',
+                'reference_url' => 'https://www.lotsawahouse.org/words-of-the-buddha/sutra-boundless-life',
                 'section' => MantraSection::Open,
                 'sort_order' => 1,
-            ],
-            [
-                'name' => 'Great Compassion Dhāraṇī',
-                'slug' => 'great-compassion-dharani',
-                'transliteration' => null,
-                'description' => 'Nīlakaṇṭha / Da Bei Zhou. Associated with Avalokiteśvara; chanted daily in East Asian Mahāyāna temples for healing, blessing water, and clearing obstacles.',
-                'tradition_notes' => 'A sutric dhāraṇī of compassion and protection. Simple recitation is open to all. You may use the text you practice regularly.',
-                'source_sutra' => 'Nīlakaṇṭhaka Sūtra',
-                'reference_url' => 'https://en.wikipedia.org/wiki/N%C4%ABlaka%E1%B9%87%E1%B9%ADha_Dh%C4%81ra%E1%B9%87%C4%AB',
-                'section' => MantraSection::Open,
-                'sort_order' => 2,
-            ],
-            [
-                'name' => 'Aparimitāyus Dhāraṇī',
-                'slug' => 'aparimitayus-dharani',
-                'transliteration' => null,
-                'description' => 'Tsepakme Zung. Taught by Shakyamuni Buddha to increase lifespan, merit, and wisdom. Widely recited by laypeople and monastics in Tibetan Buddhism.',
-                'tradition_notes' => 'A sutric dhāraṇī of long life. Simple recitation is open to all. You may use the text you practice regularly.',
-                'source_sutra' => 'Aparimitāyurjñāna Sūtra',
-                'section' => MantraSection::Open,
-                'sort_order' => 3,
             ],
             [
                 'name' => 'Medicine Buddha Dhāraṇī',
@@ -66,7 +45,7 @@ class MantraCatalog
                 'tradition_notes' => 'This dharani is drawn from the sutras and is open to all. Recite it for the benefit of those who are ill, without claiming medical outcomes. You may use the text you practice regularly.',
                 'source_sutra' => 'Bhaiṣajyaguruvaidūryaprabharāja Sūtra',
                 'section' => MantraSection::Open,
-                'sort_order' => 4,
+                'sort_order' => 2,
             ],
             [
                 'name' => 'Heart Sutra Mantra',
@@ -76,39 +55,7 @@ class MantraCatalog
                 'tradition_notes' => 'This mantra is found in the sutra and is open to all. You may use the text you practice regularly.',
                 'source_sutra' => 'Prajñāpāramitāhṛdaya Sūtra',
                 'section' => MantraSection::Open,
-                'sort_order' => 5,
-            ],
-            [
-                'name' => 'Śūraṅgama Dhāraṇī',
-                'slug' => 'shurangama-dharani',
-                'transliteration' => null,
-                'description' => 'Leng Yan Zhou. A lengthy, foundational protective dhāraṇī chanted every morning in Chinese and Vietnamese Zen and Pure Land monasteries.',
-                'tradition_notes' => 'A sutric dhāraṇī of protection and samādhi. Simple recitation is open to all. You may use the text you practice regularly.',
-                'source_sutra' => 'Śūraṅgama Sūtra',
-                'reference_url' => 'https://www.1buddhism.org/shurangama-dharani1',
-                'section' => MantraSection::Open,
-                'sort_order' => 6,
-            ],
-            [
-                'name' => 'Rebirth in the Pure Land Dhāraṇī',
-                'slug' => 'pure-land-rebirth-dharani',
-                'transliteration' => null,
-                'description' => 'Wang Sheng Zhou. Associated with Amitābha Buddha; recited to purify karma and ensure rebirth in Sukhāvatī.',
-                'tradition_notes' => 'A sutric dhāraṇī of auspicious rebirth. Simple recitation is open to all. You may use the text you practice regularly.',
-                'source_sutra' => 'Sukhāvatīvyūha / Pure Land texts',
-                'reference_url' => 'https://en.wikipedia.org/wiki/Amitabha_Pure_Land_Rebirth_Dharani',
-                'section' => MantraSection::Open,
-                'sort_order' => 7,
-            ],
-            [
-                'name' => 'Sitātapatrā Dhāraṇī',
-                'slug' => 'sitatapatra-dharani',
-                'transliteration' => null,
-                'description' => 'Short sutric form. Invokes the White Parasol goddess to dispel interference, disputes, and natural calamities.',
-                'tradition_notes' => 'Complex ritual sadhanas of Sitātapatrā require tantric transmission, while simple sutra recitation is open. You may use the text you practice regularly.',
-                'source_sutra' => 'Sitātapatrā Sūtra',
-                'section' => MantraSection::Open,
-                'sort_order' => 8,
+                'sort_order' => 3,
             ],
             [
                 'name' => 'Avalokiteshvara mantra',
@@ -125,7 +72,7 @@ class MantraCatalog
                 'slug' => 'vajrasattva-six-syllable-mantra',
                 'transliteration' => 'Oṃ vajrasattva hūṃ',
                 'description' => 'The short mantra of Vajrasattva, associated with purification.',
-                'tradition_notes' => 'This is the basic six-syllable form. The longer hundred-syllable mantra is listed separately. This practice may require transmission from a qualified teacher.',
+                'tradition_notes' => 'This is the basic six-syllable form. This practice may require transmission from a qualified teacher.',
                 'youtube_url' => 'https://www.youtube.com/watch?v=x08FBnIUeo0',
                 'section' => MantraSection::Transmission,
                 'sort_order' => 21,
@@ -161,15 +108,6 @@ class MantraCatalog
                 'sort_order' => 24,
             ],
             [
-                'name' => 'Vajrasattva hundred-syllable mantra',
-                'slug' => 'vajrasattva-100-syllable-mantra',
-                'transliteration' => 'Oṃ vajrasattva samayam anupālaya...',
-                'description' => 'The long purification mantra of Vajrasattva, often recited as part of ngondro or more extensive purification practice.',
-                'tradition_notes' => 'Often recited as part of ngondro or more extensive purification practice. The full text is traditionally received from a teacher.',
-                'section' => MantraSection::Transmission,
-                'sort_order' => 25,
-            ],
-            [
                 'name' => 'Other / Custom Mantra',
                 'slug' => 'other-custom-mantra',
                 'transliteration' => null,
@@ -188,5 +126,21 @@ class MantraCatalog
     public static function slugs(): array
     {
         return array_column(self::records(), 'slug');
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function retiredSlugs(): array
+    {
+        return [
+            'usnisavijaya-dharani',
+            'great-compassion-dharani',
+            'aparimitayus-dharani',
+            'shurangama-dharani',
+            'pure-land-rebirth-dharani',
+            'sitatapatra-dharani',
+            'vajrasattva-100-syllable-mantra',
+        ];
     }
 }
