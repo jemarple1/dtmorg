@@ -41,7 +41,6 @@ class AdminSettingsTest extends TestCase
                 'site_name' => 'Dedicate the Merit',
                 'contact_email' => 'hello@dedicatethemerit.org',
                 'yearly_mantra_goal' => 1500000,
-                'prayer_email_interval_hours' => 48,
             ])
             ->assertRedirect()
             ->assertSessionHas('status', 'Settings saved.');
@@ -62,7 +61,6 @@ class AdminSettingsTest extends TestCase
                 'site_name' => 'Dedicate the Merit',
                 'contact_email' => 'hello@dedicatethemerit.org',
                 'yearly_mantra_goal' => 0,
-                'prayer_email_interval_hours' => 48,
             ])
             ->assertRedirect(route('admin.settings.edit'))
             ->assertSessionHasErrors('yearly_mantra_goal');

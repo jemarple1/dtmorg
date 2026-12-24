@@ -7,14 +7,13 @@ use App\Mail\PrayerRequestDailyReportMail;
 use App\Models\EmailLog;
 use App\Models\PrayerRequest;
 use App\Services\CommitmentTokenService;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
 
-class SendPrayerRequestDailyReportJob implements ShouldQueue
+class SendPrayerRequestDailyReportJob
 {
     use Queueable;
 

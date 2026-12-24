@@ -36,6 +36,7 @@ class AdminEmailTest extends TestCase
             ->assertSee('Mail configuration')
             ->assertSee('Send a test email')
             ->assertSee('SMTP password')
+            ->assertDontSee('Prayer request email interval')
             ->assertDontSee('MAIL_PASSWORD=');
     }
 

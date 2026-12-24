@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdatePrayerRequestRequest;
+use App\Jobs\SendPrayerRequestNotificationJob;
 use App\Models\Mantra;
 use App\Models\PrayerRequest;
 use App\PrayerRequestStatus;
@@ -69,6 +70,7 @@ class PrayerRequestController extends Controller
 
         $prayerRequest->update($data);
         $audit->record('prayer_request.updated', $prayerRequest, ['status' => $data['status']]);
+        $this->sendPrayerRequestEmails($prayerRequest);
 
         return redirect()->route('admin.prayer-requests.index')->with('status', 'Prayer request updated.');
     }
@@ -81,6 +83,7 @@ class PrayerRequestController extends Controller
             'approved_at' => now(),
         ]);
         $audit->record('prayer_request.approved', $prayerRequest);
+        $this->sendPrayerRequestEmails($prayerRequest);
 
         return back()->with('status', 'Prayer request approved.');
     }
@@ -92,5 +95,14 @@ class PrayerRequestController extends Controller
         $audit->record('prayer_request.rejected', $prayerRequest);
 
         return back()->with('status', 'Prayer request rejected.');
+    }
+
+    private function sendPrayerRequestEmails(PrayerRequest $prayerRequest): void
+    {
+        $prayerRequest->refresh();
+
+        if ($prayerRequest->isPubliclyVisible() && $prayerRequest->distributed_at === null) {
+            SendPrayerRequestNotificationJob::dispatchSync($prayerRequest->id);
+        }
     }
 }

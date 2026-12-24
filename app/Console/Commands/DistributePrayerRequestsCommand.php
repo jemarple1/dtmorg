@@ -24,10 +24,10 @@ class DistributePrayerRequestsCommand extends Command
             ->get();
 
         foreach ($requests as $request) {
-            SendPrayerRequestNotificationJob::dispatch($request->id);
+            SendPrayerRequestNotificationJob::dispatchSync($request->id);
         }
 
-        $this->info('Queued '.$requests->count().' prayer request distribution(s).');
+        $this->info('Sent '.$requests->count().' prayer request distribution(s).');
 
         return self::SUCCESS;
     }

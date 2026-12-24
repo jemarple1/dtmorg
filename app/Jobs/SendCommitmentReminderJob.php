@@ -9,13 +9,12 @@ use App\Models\EmailLog;
 use App\Models\PrayerRequest;
 use App\Models\ReminderDispatch;
 use App\Services\ReminderScheduler;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
 
-class SendCommitmentReminderJob implements ShouldQueue
+class SendCommitmentReminderJob
 {
     use Queueable;
 

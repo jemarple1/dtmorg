@@ -9,13 +9,11 @@ use App\Models\EmailLog;
 use App\Models\EmailPreference;
 use App\Models\PrayerRequest;
 use App\Services\CommitmentTokenService;
-use App\Services\SettingStore;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
 
-class SendPrayerRequestNotificationJob implements ShouldQueue
+class SendPrayerRequestNotificationJob
 {
     use Queueable;
 
@@ -23,15 +21,13 @@ class SendPrayerRequestNotificationJob implements ShouldQueue
 
     public function __construct(public int $prayerRequestId) {}
 
-    public function handle(SettingStore $settings, CommitmentTokenService $tokens): void
+    public function handle(CommitmentTokenService $tokens): void
     {
         $prayerRequest = PrayerRequest::query()->with('mantra')->find($this->prayerRequestId);
 
-        if (! $prayerRequest || ! $prayerRequest->isPubliclyVisible()) {
+        if (! $prayerRequest || ! $prayerRequest->isPubliclyVisible() || $prayerRequest->distributed_at) {
             return;
         }
-
-        $minimumHours = (int) $settings->get('prayer_email_interval_hours', 48);
 
         $commitments = Commitment::query()
             ->active()
@@ -45,10 +41,6 @@ class SendPrayerRequestNotificationJob implements ShouldQueue
             $preference = EmailPreference::query()->where('email_hash', $commitment->email_hash)->first();
 
             if (! $preference || ! $preference->wantsPrayerRequests()) {
-                continue;
-            }
-
-            if ($preference->last_prayer_email_at && $preference->last_prayer_email_at->gt(now()->subHours($minimumHours))) {
                 continue;
             }
 

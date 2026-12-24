@@ -67,7 +67,7 @@ class CreateCommitmentAction
 
         $commitment->load('mantra');
 
-        Mail::to($email)->queue((new CommitmentConfirmationMail($commitment, $token))->afterCommit());
+        Mail::to($email)->send(new CommitmentConfirmationMail($commitment, $token));
 
         return [
             'commitment' => $commitment,

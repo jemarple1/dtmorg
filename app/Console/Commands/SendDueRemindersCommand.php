@@ -9,7 +9,7 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
 #[Signature('reminders:send')]
-#[Description('Queue due mantra commitment reminders')]
+#[Description('Send due mantra commitment reminders')]
 class SendDueRemindersCommand extends Command
 {
     public function handle(): int
@@ -21,12 +21,12 @@ class SendDueRemindersCommand extends Command
             ->orderBy('id')
             ->chunkById(100, function ($commitments) use (&$count): void {
                 foreach ($commitments as $commitment) {
-                    SendCommitmentReminderJob::dispatch($commitment->id);
+                    SendCommitmentReminderJob::dispatchSync($commitment->id);
                     $count++;
                 }
             });
 
-        $this->info("Queued {$count} reminder(s).");
+        $this->info("Sent {$count} reminder(s).");
 
         return self::SUCCESS;
     }

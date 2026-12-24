@@ -20,7 +20,7 @@ class ContactController extends Controller
     {
         $to = $settings->get('contact_email', config('mail.from.address'));
 
-        Mail::to($to)->queue(new ContactMessageMail($request->safe()->only(['name', 'email', 'message'])));
+        Mail::to($to)->send(new ContactMessageMail($request->safe()->only(['name', 'email', 'message'])));
 
         return back()->with('status', 'Thank you. Your message has been received.');
     }

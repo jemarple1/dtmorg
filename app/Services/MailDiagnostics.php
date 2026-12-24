@@ -56,15 +56,11 @@ class MailDiagnostics
             $notes[] = 'MAIL_FROM_ADDRESS is missing or still set to the Laravel placeholder.';
         }
 
-        if ($queue !== 'sync' && $pendingJobs > 0) {
-            $notes[] = 'There are '.$pendingJobs.' queued job(s). Commitment confirmations and contact messages stay unsent until a queue worker processes them.';
-        }
-
         if ($failedJobs > 0) {
             $notes[] = 'There are '.$failedJobs.' failed queue job(s). Open the failed job error for the delivery exception.';
         }
 
-        $notes[] = 'Daily reminders, prayer-request notices, and dedication reports also need the scheduler to run.';
+        $notes[] = 'Confirmation, contact, and approved prayer-request emails send immediately. Daily reminders and dedication reports still need the scheduler to run.';
 
         return [
             'mailer' => $mailer,

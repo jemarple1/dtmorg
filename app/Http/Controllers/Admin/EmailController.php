@@ -23,7 +23,6 @@ class EmailController extends Controller
             'logs' => EmailLog::query()->latest()->paginate(30),
             'queuedReminders' => Commitment::query()->dueForReminder()->count(),
             'failed' => EmailLog::query()->where('status', EmailLogStatus::Failed)->count(),
-            'interval' => $settings->get('prayer_email_interval_hours', 48),
             'reminderIntro' => $settings->get('reminder_intro', ''),
             'diagnostics' => $diagnostics->snapshot(),
         ]);
@@ -49,16 +48,15 @@ class EmailController extends Controller
         abort_unless($emailLog->status === EmailLogStatus::Failed, 404);
         abort_unless($emailLog->type === 'reminder' && $emailLog->related_id, 404);
 
-        SendCommitmentReminderJob::dispatch($emailLog->related_id);
+        SendCommitmentReminderJob::dispatchSync($emailLog->related_id);
         $emailLog->update(['status' => EmailLogStatus::Queued, 'error' => null]);
 
-        return back()->with('status', 'Delivery retry queued.');
+        return back()->with('status', 'Delivery retry sent.');
     }
 
     public function update(Request $request, SettingStore $settings): RedirectResponse
     {
         $data = $request->validate([
-            'prayer_email_interval_hours' => ['required', 'integer', 'min:12', 'max:336'],
             'reminder_intro' => ['nullable', 'string', 'max:1000'],
         ]);
 

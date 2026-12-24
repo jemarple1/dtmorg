@@ -33,7 +33,7 @@ class CommitmentCreationTest extends TestCase
         $this->assertSame(10000, $commitment->target_count);
         $this->assertSame(ReminderFrequency::Daily, $commitment->reminder_frequency);
         $this->assertTrue($commitment->receive_prayer_requests);
-        Mail::assertQueued(CommitmentConfirmationMail::class);
+        Mail::assertSent(CommitmentConfirmationMail::class);
     }
 
     public function test_commitment_requires_an_email_address(): void

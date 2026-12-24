@@ -57,9 +57,6 @@
     <form method="POST" action="{{ route('admin.emails.update') }}" class="surface mt-6 grid max-w-2xl gap-4 px-5 py-6">
         @csrf
         @method('PUT')
-        <label class="label">Prayer request email interval (hours)
-            <input class="field mt-1" type="number" name="prayer_email_interval_hours" value="{{ $interval }}">
-        </label>
         <label class="label">Reminder introduction
             <textarea class="field mt-1" name="reminder_intro">{{ $reminderIntro }}</textarea>
         </label>

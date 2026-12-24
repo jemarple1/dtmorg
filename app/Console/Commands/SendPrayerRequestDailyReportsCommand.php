@@ -22,12 +22,12 @@ class SendPrayerRequestDailyReportsCommand extends Command
             ->orderBy('id')
             ->chunkById(100, function ($prayerRequests) use ($reportDate, &$count): void {
                 foreach ($prayerRequests as $prayerRequest) {
-                    SendPrayerRequestDailyReportJob::dispatch($prayerRequest->id, $reportDate);
+                    SendPrayerRequestDailyReportJob::dispatchSync($prayerRequest->id, $reportDate);
                     $count++;
                 }
             });
 
-        $this->info("Queued {$count} prayer request dedication report(s).");
+        $this->info("Sent {$count} prayer request dedication report(s).");
 
         return self::SUCCESS;
     }

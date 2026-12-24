@@ -62,7 +62,6 @@ class YearlyMantraGoalTest extends TestCase
                 'site_name' => 'Dedicate the Merit',
                 'contact_email' => 'hello@dedicatethemerit.org',
                 'yearly_mantra_goal' => 2000000,
-                'prayer_email_interval_hours' => 48,
             ])
             ->assertRedirect();
 

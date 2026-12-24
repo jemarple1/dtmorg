@@ -16,7 +16,6 @@
         <label class="label">Contact email<input class="field mt-1" name="contact_email" value="{{ old('contact_email', $settings['contact_email'] ?? '') }}"></label>
         <label class="label">Yearly goal for each mantra<input class="field mt-1" type="number" min="1" name="yearly_mantra_goal" value="{{ old('yearly_mantra_goal', $settings['yearly_mantra_goal'] ?? 1080000) }}"></label>
         <p class="text-sm text-muted">This shared goal applies to every mantra for the current year. The default is 1,080,000 recitations.</p>
-        <label class="label">Prayer email interval hours<input class="field mt-1" type="number" name="prayer_email_interval_hours" value="{{ old('prayer_email_interval_hours', $settings['prayer_email_interval_hours'] ?? 48) }}"></label>
         <label class="label">Reminder introduction<textarea class="field mt-1" name="reminder_intro">{{ old('reminder_intro', $settings['reminder_intro'] ?? '') }}</textarea></label>
         <label class="label">Dedication statement<textarea class="field mt-1" name="dedication_statement" rows="4">{{ old('dedication_statement', $settings['dedication_statement'] ?? '') }}</textarea></label>
         <button class="btn-primary">Save settings</button>
